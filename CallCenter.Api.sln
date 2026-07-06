@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallCenter.Api", "CallCenter.Api\CallCenter.Api.csproj", "{017B2C19-B252-49FE-AF2F-3CF744733AA0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallCenter.BLL", "CallCenter.BLL\CallCenter.BLL.csproj", "{5CC75B02-AFC0-4863-9109-0295FABEF671}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallCenter.DAL", "CallCenter.DAL\CallCenter.DAL.csproj", "{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallCenter.Common", "CallCenter.COMMON\CallCenter.Common.csproj", "{F2F1F4EF-5AB7-4641-8C89-60EA422ADD6E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CallCenter.ToolsEF", "CallCenter.ToolsEF\CallCenter.ToolsEF.csproj", "{7FA4E7BF-294A-4848-9FA5-EDC469DAC5D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Encryptacion", "Encryptacion\Encryptacion.csproj", "{E8EBB836-D186-4997-B6CF-2DEA1C70B1D3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{017B2C19-B252-49FE-AF2F-3CF744733AA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{017B2C19-B252-49FE-AF2F-3CF744733AA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{017B2C19-B252-49FE-AF2F-3CF744733AA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{017B2C19-B252-49FE-AF2F-3CF744733AA0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CC75B02-AFC0-4863-9109-0295FABEF671}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CC75B02-AFC0-4863-9109-0295FABEF671}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CC75B02-AFC0-4863-9109-0295FABEF671}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CC75B02-AFC0-4863-9109-0295FABEF671}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2F1F4EF-5AB7-4641-8C89-60EA422ADD6E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2F1F4EF-5AB7-4641-8C89-60EA422ADD6E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2F1F4EF-5AB7-4641-8C89-60EA422ADD6E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2F1F4EF-5AB7-4641-8C89-60EA422ADD6E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7FA4E7BF-294A-4848-9FA5-EDC469DAC5D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FA4E7BF-294A-4848-9FA5-EDC469DAC5D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FA4E7BF-294A-4848-9FA5-EDC469DAC5D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FA4E7BF-294A-4848-9FA5-EDC469DAC5D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8EBB836-D186-4997-B6CF-2DEA1C70B1D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8EBB836-D186-4997-B6CF-2DEA1C70B1D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8EBB836-D186-4997-B6CF-2DEA1C70B1D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8EBB836-D186-4997-B6CF-2DEA1C70B1D3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {10CDBBBB-851B-468C-AD42-BF947992ED6A}
+	EndGlobalSection
+EndGlobal

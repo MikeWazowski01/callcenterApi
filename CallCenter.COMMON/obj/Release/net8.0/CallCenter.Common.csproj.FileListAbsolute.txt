@@ -1,0 +1,11 @@
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\bin\Release\net8.0\CallCenter.Common.deps.json
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\bin\Release\net8.0\CallCenter.Common.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\bin\Release\net8.0\CallCenter.Common.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.AssemblyInfoInputs.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.AssemblyInfo.cs
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.csproj.CoreCompileInputs.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\refint\CallCenter.Common.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\ref\CallCenter.Common.dll

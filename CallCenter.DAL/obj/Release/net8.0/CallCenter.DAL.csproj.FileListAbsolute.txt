@@ -1,0 +1,15 @@
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\bin\Release\net8.0\CallCenter.DAL.deps.json
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\bin\Release\net8.0\CallCenter.DAL.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\bin\Release\net8.0\CallCenter.DAL.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\bin\Release\net8.0\CallCenter.Common.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\bin\Release\net8.0\CallCenter.Common.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.csproj.AssemblyReference.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.AssemblyInfoInputs.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.AssemblyInfo.cs
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.csproj.CoreCompileInputs.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCent.2F003BB4.Up2Date
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\refint\CallCenter.DAL.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\CallCenter.DAL.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Release\net8.0\ref\CallCenter.DAL.dll

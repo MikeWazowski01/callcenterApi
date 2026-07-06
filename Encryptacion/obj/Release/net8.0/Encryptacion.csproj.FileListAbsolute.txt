@@ -1,0 +1,11 @@
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\bin\Release\net8.0\Encryptacion.deps.json
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\bin\Release\net8.0\Encryptacion.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\bin\Release\net8.0\Encryptacion.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.AssemblyInfoInputs.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.AssemblyInfo.cs
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.csproj.CoreCompileInputs.cache
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\refint\Encryptacion.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\ref\Encryptacion.dll

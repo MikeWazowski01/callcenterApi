@@ -148,6 +148,7 @@ namespace CallCenter.BLL.DTOs
         public string Registro { get; set; }
         public string Tipo { get; set; }
         public string Categoria { get; set; }
+        public bool Reenvio { get; set; }
     }
 
     public class DatosVerificacionDTOs

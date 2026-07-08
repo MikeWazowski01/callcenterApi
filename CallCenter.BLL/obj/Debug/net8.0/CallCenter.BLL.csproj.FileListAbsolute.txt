@@ -17,3 +17,4 @@ D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.BLL\obj\Debug\net
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.BLL\obj\Debug\net8.0\ref\CallCenter.BLL.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.BLL\bin\Debug\net8.0\Encryptacion.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.BLL\bin\Debug\net8.0\Encryptacion.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.BLL\obj\Debug\net8.0\CallCenter.BLL.sourcelink.json

@@ -13,3 +13,4 @@ D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Debug\net
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Debug\net8.0\refint\CallCenter.DAL.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Debug\net8.0\CallCenter.DAL.pdb
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Debug\net8.0\ref\CallCenter.DAL.dll
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.DAL\obj\Debug\net8.0\CallCenter.DAL.sourcelink.json

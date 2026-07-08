@@ -356,9 +356,9 @@ namespace CallCenter.BLL.Services
                             {
                                 email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
                                 if (envioCorreo.IdTipoEnvio == 1)
-                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                    email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                                 else if(envioCorreo.IdTipoEnvio==2)
-                                    email.Cc.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                    email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
 
                             }
                                 
@@ -508,7 +508,7 @@ namespace CallCenter.BLL.Services
                      new SqlParameter("@DetalleIncidencia", valuesDTOs.DatosIncidencia.DescripcionIncidencia),
                      new SqlParameter("@Solucion", valuesDTOs.DatosIncidencia.Acuerdo),
                      new SqlParameter("@Compromiso", valuesDTOs.DatosIncidencia.Compromiso),
-                     new SqlParameter("@Satisfaccion", ""),
+                     new SqlParameter("@Satisfaccion", valuesDTOs.DatosIncidencia.Satisfaccion),
                      new SqlParameter("@AnalisisOrigen", valuesDTOs.DatosIncidencia.AnalisisOrigen),
                      new SqlParameter("@FechaInicio", valuesDTOs.DatosIncidencia.FechaInicio),
                      new SqlParameter("@HoraInicio", valuesDTOs.DatosIncidencia.HoraInicio),
@@ -677,9 +677,9 @@ namespace CallCenter.BLL.Services
                             {
                                 email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
                                 if (envioCorreo.IdTipoEnvio == 1)
-                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                    email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                                 else if (envioCorreo.IdTipoEnvio == 2)
-                                    email.Cc.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                    email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                             }
                                
                             // Asunto

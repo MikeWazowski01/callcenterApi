@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CallCenter.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55d9fc9666c1222aa0385a25ed0ee7de1c5d1e05")]
 [assembly: System.Reflection.AssemblyProductAttribute("CallCenter.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CallCenter.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

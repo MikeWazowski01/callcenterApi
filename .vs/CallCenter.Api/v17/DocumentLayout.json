@@ -3,36 +3,36 @@
   "WorkspaceRootPath": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\services\\incidenciaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\services\\incidenciaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\services\\reportesservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\services\\reportesservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\services\\catalogosservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\services\\catalogosservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\services\\incidenciaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\services\\incidenciaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{017B2C19-B252-49FE-AF2F-3CF744733AA0}|CallCenter.Api\\CallCenter.Api.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.api\\controllers\\incidenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{017B2C19-B252-49FE-AF2F-3CF744733AA0}|CallCenter.Api\\CallCenter.Api.csproj|solutionrelative:callcenter.api\\controllers\\incidenciacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\dtos\\incidenciadtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\dtos\\incidenciadtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.dal\\entities\\reporteprioridadestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|solutionrelative:callcenter.dal\\entities\\reporteprioridadestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\services\\reportesservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\services\\reportesservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\dtos\\reportesprioridadestadodtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\dtos\\reportesprioridadestadodtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.dal\\entities\\reporteprioridadestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|solutionrelative:callcenter.dal\\entities\\reporteprioridadestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.dal\\unitofwork\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|solutionrelative:callcenter.dal\\unitofwork\\iunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.bll\\dtos\\incidenciadtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5CC75B02-AFC0-4863-9109-0295FABEF671}|CallCenter.BLL\\CallCenter.BLL.csproj|solutionrelative:callcenter.bll\\dtos\\incidenciadtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6F01052C-93C1-4DD2-8A68-F9231DC4B4E9}|CallCenter.DAL\\CallCenter.DAL.csproj|d:\\proyectos\\pro_conserva\\backendapi\\callcenter.api\\callcenter.dal\\unitofwork\\unitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -645,34 +645,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 14,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "Usuario.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Entities\\Usuario.cs",
-              "RelativeDocumentMoniker": "CallCenter.DAL\\Entities\\Usuario.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Entities\\Usuario.cs",
-              "RelativeToolTip": "CallCenter.DAL\\Entities\\Usuario.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAAC0AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-18T20:40:16.784Z",
-              "IsPinned": true
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Context\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "CallCenter.DAL\\Context\\AppDbContext.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Context\\AppDbContext.cs",
-              "RelativeToolTip": "CallCenter.DAL\\Context\\AppDbContext.cs",
-              "ViewState": "AgIAACIAAAAAAAAAAAAkwC0AAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-25T22:53:01.239Z",
-              "IsPinned": true
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{d98f7c4d-b652-422c-bcdf-3d0e2b2da2c1}"
@@ -707,27 +681,94 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CatalogosService.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\CatalogosService.cs",
-              "RelativeDocumentMoniker": "CallCenter.BLL\\Services\\CatalogosService.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\CatalogosService.cs",
-              "RelativeToolTip": "CallCenter.BLL\\Services\\CatalogosService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJgAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 20,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Entities\\Usuario.cs",
+              "RelativeDocumentMoniker": "CallCenter.DAL\\Entities\\Usuario.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Entities\\Usuario.cs",
+              "RelativeToolTip": "CallCenter.DAL\\Entities\\Usuario.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAC0AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-17T20:41:48.53Z"
+              "WhenOpened": "2026-01-18T20:40:16.784Z",
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 13,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Context\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "CallCenter.DAL\\Context\\AppDbContext.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Context\\AppDbContext.cs",
+              "RelativeToolTip": "CallCenter.DAL\\Context\\AppDbContext.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAkwC0AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-25T22:53:01.239Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "ReportesService.cs",
               "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\ReportesService.cs",
               "RelativeDocumentMoniker": "CallCenter.BLL\\Services\\ReportesService.cs",
               "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\ReportesService.cs",
               "RelativeToolTip": "CallCenter.BLL\\Services\\ReportesService.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAiwC8AAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAABQAAAAAAAAAAAAowB0AAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-26T01:56:02.269Z"
+              "WhenOpened": "2026-05-26T01:56:02.269Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IncidenciaService.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\IncidenciaService.cs",
+              "RelativeDocumentMoniker": "CallCenter.BLL\\Services\\IncidenciaService.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\IncidenciaService.cs",
+              "RelativeToolTip": "CallCenter.BLL\\Services\\IncidenciaService.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAwwK4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T03:51:32.748Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ReportesPrioridadEstadoDTOs.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
+              "RelativeDocumentMoniker": "CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
+              "RelativeToolTip": "CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAC4AAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-26T01:57:11.125Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IncidenciaController.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.Api\\Controllers\\IncidenciaController.cs",
+              "RelativeDocumentMoniker": "CallCenter.Api\\Controllers\\IncidenciaController.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.Api\\Controllers\\IncidenciaController.cs",
+              "RelativeToolTip": "CallCenter.Api\\Controllers\\IncidenciaController.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAwwFkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-17T01:55:07.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CatalogosService.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\CatalogosService.cs",
+              "RelativeDocumentMoniker": "CallCenter.BLL\\Services\\CatalogosService.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\CatalogosService.cs",
+              "RelativeToolTip": "CallCenter.BLL\\Services\\CatalogosService.cs",
+              "ViewState": "AgIAAK8AAAAAAAAAAAAwwLMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T20:41:48.53Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -737,59 +778,35 @@
               "RelativeDocumentMoniker": "CallCenter.DAL\\Entities\\ReportePrioridadEstatus.cs",
               "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\Entities\\ReportePrioridadEstatus.cs",
               "RelativeToolTip": "CallCenter.DAL\\Entities\\ReportePrioridadEstatus.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABoAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAkwBkAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-26T02:34:02.9Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "IncidenciaService.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\IncidenciaService.cs",
-              "RelativeDocumentMoniker": "CallCenter.BLL\\Services\\IncidenciaService.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\Services\\IncidenciaService.cs",
-              "RelativeToolTip": "CallCenter.BLL\\Services\\IncidenciaService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMYAAABkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-22T03:51:32.748Z",
+              "WhenOpened": "2026-05-26T02:34:02.9Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ReportesPrioridadEstadoDTOs.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
-              "RelativeDocumentMoniker": "CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
-              "RelativeToolTip": "CallCenter.BLL\\DTOs\\ReportesPrioridadEstadoDTOs.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-26T01:57:11.125Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "IncidenciaController.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.Api\\Controllers\\IncidenciaController.cs",
-              "RelativeDocumentMoniker": "CallCenter.Api\\Controllers\\IncidenciaController.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.Api\\Controllers\\IncidenciaController.cs",
-              "RelativeToolTip": "CallCenter.Api\\Controllers\\IncidenciaController.cs",
-              "ViewState": "AgIAAFAAAAAAAAAAAAAiwFUAAABJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-17T01:55:07.585Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "IncidenciaDTOs.cs",
               "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\DTOs\\IncidenciaDTOs.cs",
               "RelativeDocumentMoniker": "CallCenter.BLL\\DTOs\\IncidenciaDTOs.cs",
               "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.BLL\\DTOs\\IncidenciaDTOs.cs",
               "RelativeToolTip": "CallCenter.BLL\\DTOs\\IncidenciaDTOs.cs",
-              "ViewState": "AgIAAEcAAAAAAAAAAAAiwF8AAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAiwI8AAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-17T02:40:34.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IUnitOfWork.cs",
+              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
+              "RelativeDocumentMoniker": "CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
+              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
+              "RelativeToolTip": "CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAjwCcAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-17T20:45:09.591Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -802,18 +819,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-06-09T17:14:17.075Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "IUnitOfWork.cs",
-              "DocumentMoniker": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
-              "RelativeDocumentMoniker": "CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
-              "ToolTip": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
-              "RelativeToolTip": "CallCenter.DAL\\UnitOfWork\\IUnitOfWork.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAiwBMAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-17T20:45:09.591Z"
             },
             {
               "$type": "Document",

@@ -90,3 +90,4 @@ D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.Api\obj\Debug\net
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.Api\obj\Debug\net10.0\ref\CallCenter.Api.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.Api\bin\Debug\net10.0\Encryptacion.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.Api\bin\Debug\net10.0\Encryptacion.pdb
+D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.Api\obj\Debug\net10.0\CallCenter.Api.sourcelink.json

@@ -2494,6 +2494,9 @@
           "Categoria": {
             "type": "string",
             "nullable": true
+          },
+          "Reenvio": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -3350,7 +3353,31 @@
       "ReportesPrioridadEstadoDTOs": {
         "type": "object",
         "properties": {
+          "Incidencia": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Anio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Mes": {
+            "type": "string",
+            "nullable": true
+          },
+          "Dia": {
+            "type": "string",
+            "nullable": true
+          },
+          "FechaCorte": {
+            "type": "string",
+            "nullable": true
+          },
           "Folio": {
+            "type": "string",
+            "nullable": true
+          },
+          "Nombre": {
             "type": "string",
             "nullable": true
           },
@@ -3358,15 +3385,75 @@
             "type": "string",
             "nullable": true
           },
-          "Persona": {
+          "FechaRegistro": {
             "type": "string",
             "nullable": true
           },
-          "EsCliente": {
+          "FechaLimite": {
             "type": "string",
             "nullable": true
           },
-          "IncidenciaDetalle": {
+          "FechaFinalizacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "Estatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "Grupo": {
+            "type": "string",
+            "nullable": true
+          },
+          "Ciclo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Promotor": {
+            "type": "string",
+            "nullable": true
+          },
+          "ZonaFinanciera": {
+            "type": "string",
+            "nullable": true
+          },
+          "Sucursal": {
+            "type": "string",
+            "nullable": true
+          },
+          "TipoProducto": {
+            "type": "string",
+            "nullable": true
+          },
+          "TipoIncidencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "MotivoIncidencia": {
+            "type": "string",
+            "nullable": true
+          },
+          "NombreResponsable": {
+            "type": "string",
+            "nullable": true
+          },
+          "Da": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "DiasTotalesAtencion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "NoReenvio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Satisfaccion": {
+            "type": "string",
+            "nullable": true
+          },
+          "MotivoAtraso": {
             "type": "string",
             "nullable": true
           },
@@ -3382,39 +3469,35 @@
             "type": "string",
             "nullable": true
           },
-          "FechaRegistro": {
+          "MotivoLlamada": {
             "type": "string",
             "nullable": true
           },
-          "FechaLimite": {
+          "CasoCategorias": {
             "type": "string",
             "nullable": true
           },
-          "Da": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "DiasTotalesAtencion": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "NombreResponsable": {
+          "TipoHomologacion": {
             "type": "string",
             "nullable": true
           },
-          "Prioridad": {
+          "Homologacion": {
             "type": "string",
             "nullable": true
           },
-          "Categoria": {
+          "AuditoriaRiesgos": {
             "type": "string",
             "nullable": true
           },
-          "Estatus": {
+          "RecibeSeguimiento": {
             "type": "string",
             "nullable": true
           },
-          "FechaFinalizacion": {
+          "MedioContacto": {
+            "type": "string",
+            "nullable": true
+          },
+          "Promociones": {
             "type": "string",
             "nullable": true
           }

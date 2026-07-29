@@ -24,5 +24,6 @@ namespace CallCenter.BLL.Interfaces
         Task<List<FechaHoraDTOs>> GetFechaHora();
         Task<List<TipoMotivoAtrasoDTOs>> GetTipoMotivoAtraso();
         Task<List<CataTipoEnvioEmailDTOs>> GetTipoEnvioEmail();
+        Task<List<SucursalZonaDTOs>> GetSucursalZonaFinanciera();
     }
 }

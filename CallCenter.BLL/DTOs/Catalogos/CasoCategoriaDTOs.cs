@@ -10,8 +10,8 @@ namespace CallCenter.BLL.DTOs.Catalogos
     {
         public int IdCasoCategoria { get; set; }
         public int IdLlamadaCategoria { get; set; }
-        public int IdTipoHomologacionCategoria { get; set; }
-        public int IdHomologacionCategoria { get; set; }
+        //public int IdTipoHomologacionCategoria { get; set; }
+        //public int IdHomologacionCategoria { get; set; }
         public string Codigo { get; set; }
     }
 }

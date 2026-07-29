@@ -333,6 +333,15 @@ namespace CallCenter.ToolsEF.UnitOfWork
             }
         }
 
+        public IGenericRepository<SucursalZona> _SucursalZona;
+        public IGenericRepository<SucursalZona> SucursalZona
+        {
+            get
+            {
+                return _SucursalZona == null ? _SucursalZona = new GenericRepository<SucursalZona>(_context) : _SucursalZona;
+            }
+        }
+
         public IProceduresRepository procedures { get; }
 
 

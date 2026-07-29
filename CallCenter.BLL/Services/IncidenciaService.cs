@@ -204,9 +204,8 @@ namespace CallCenter.BLL.Services
                      new SqlParameter("@EsCliente", valuesDTOs.DatosPersonales.EsCliente),
                      new SqlParameter("@IdLlamadaCategoria", valuesDTOs.DatosIncidencia.MotivoLlamada),
                      new SqlParameter("@IdCasoCategoria", valuesDTOs.DatosIncidencia.Caso),
-                     new SqlParameter("@IdTipoHomologacionCategoria", valuesDTOs.DatosIncidencia.TipoHomologacion),
-                     new SqlParameter("@IdHomologacionCategoria", valuesDTOs.DatosIncidencia.Homologacion),
-                     new SqlParameter("@IdTipoMotivoAtraso", valuesDTOs.DatosIncidencia.TipoMotivoAtraso),
+                     new SqlParameter("@IdHomologacionCategoria",valuesDTOs.DatosIncidencia.Homologacion),
+                     new SqlParameter("@IdTipoMotivoAtraso",valuesDTOs.DatosIncidencia.TipoMotivoAtraso),
                      new SqlParameter("@MotivoAtraso", valuesDTOs.DatosIncidencia.MotivoAtraso),
                      new SqlParameter("@OtraLlamada", valuesDTOs.DatosIncidencia.OtraLlamada),
                      new SqlParameter("@Usuario", userId)
@@ -266,6 +265,7 @@ namespace CallCenter.BLL.Services
                         persona.Persona = data.GetString(data.GetOrdinal("Persona"));
                         persona.Prioridad = data.GetString(data.GetOrdinal("Prioridad"));
                         persona.Estatus = data.GetString(data.GetOrdinal("Estatus"));
+                        persona.Sucursal = data.GetString(data.GetOrdinal("Sucursal"));
 
                     }
 
@@ -333,6 +333,7 @@ namespace CallCenter.BLL.Services
                             templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
                             templateBase = templateBase.Replace("EstatusText", persona.Estatus);
                             templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
+                            templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
                             templateBase = templateBase.Replace("ResponsableText", datosIncidencia.NombreResponsable);
                             templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
                             templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
@@ -356,9 +357,11 @@ namespace CallCenter.BLL.Services
                             {
                                 email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
                                 if (envioCorreo.IdTipoEnvio == 1)
-                                    email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                // email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                                 else if(envioCorreo.IdTipoEnvio==2)
-                                    email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                // email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
 
                             }
                                 
@@ -517,7 +520,6 @@ namespace CallCenter.BLL.Services
                      new SqlParameter("@EsCliente", valuesDTOs.DatosPersonales.EsCliente),
                      new SqlParameter("@IdLlamadaCategoria", valuesDTOs.DatosIncidencia.MotivoLlamada),
                      new SqlParameter("@IdCasoCategoria", valuesDTOs.DatosIncidencia.Caso),
-                     new SqlParameter("@IdTipoHomologacionCategoria", valuesDTOs.DatosIncidencia.TipoHomologacion),
                      new SqlParameter("@IdHomologacionCategoria", valuesDTOs.DatosIncidencia.Homologacion),
                      new SqlParameter("@IdTipoMotivoAtraso", valuesDTOs.DatosIncidencia.TipoMotivoAtraso),
                      new SqlParameter("@MotivoAtraso", valuesDTOs.DatosIncidencia.MotivoAtraso),
@@ -582,6 +584,7 @@ namespace CallCenter.BLL.Services
                         persona.Persona = data.GetString(data.GetOrdinal("Persona"));
                         persona.Prioridad = data.GetString(data.GetOrdinal("Prioridad"));
                         persona.Estatus = data.GetString(data.GetOrdinal("Estatus"));
+                        persona.Sucursal = data.GetString(data.GetOrdinal("Sucursal"));
                     }
                     
                     await data.NextResultAsync();
@@ -654,6 +657,7 @@ namespace CallCenter.BLL.Services
                             templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
                             templateBase = templateBase.Replace("EstatusText", persona.Estatus);
                             templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
+                            templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
                             templateBase = templateBase.Replace("ResponsableText", datosIncidencia.NombreResponsable);
                             templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
                             templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
@@ -677,9 +681,11 @@ namespace CallCenter.BLL.Services
                             {
                                 email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
                                 if (envioCorreo.IdTipoEnvio == 1)
-                                    email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                // email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                                 else if (envioCorreo.IdTipoEnvio == 2)
-                                    email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
+                                //email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                             }
                                
                             // Asunto
@@ -846,7 +852,7 @@ namespace CallCenter.BLL.Services
                         datosIncidencia.TipoCategoria = data.GetString(data.GetOrdinal("TipoCategoria"));
                         datosIncidencia.MotivoLlamada = data.GetInt32(data.GetOrdinal("IdLlamadaCategoria"));
                         datosIncidencia.Caso = data.GetInt32(data.GetOrdinal("IdCasoCategoria"));
-                        datosIncidencia.TipoHomologacion = data.GetInt32(data.GetOrdinal("IdTipoHomologacionCategoria"));
+                        //datosIncidencia.TipoHomologacion = data.GetInt32(data.GetOrdinal("IdTipoHomologacionCategoria"));
                         datosIncidencia.Homologacion = data.GetInt32(data.GetOrdinal("IdHomologacionCategoria"));
                         datosIncidencia.TipoMotivoAtraso = data.GetInt32(data.GetOrdinal("IdTipoMotivoAtraso"));
                         datosIncidencia.MotivoAtraso = data.GetString(data.GetOrdinal("MotivoAtraso"));
@@ -907,6 +913,8 @@ namespace CallCenter.BLL.Services
                         persona.Direccion = data.GetString(data.GetOrdinal("Direccion"));
 
                         persona.EsCliente = data.GetBoolean(data.GetOrdinal("EsCliente"));
+                        persona.Sucursal = data.GetString(data.GetOrdinal("Sucursal"));
+                        persona.ZonaFinanciera = data.GetString(data.GetOrdinal("ZonaFinanciera"));
                     }
 
                      await data.NextResultAsync();
@@ -1092,6 +1100,7 @@ namespace CallCenter.BLL.Services
                         persona.Persona = data.GetString(data.GetOrdinal("Persona"));
                         persona.Prioridad = data.GetString(data.GetOrdinal("Prioridad"));
                         persona.Estatus = data.GetString(data.GetOrdinal("Estatus"));
+                        persona.Sucursal = data.GetString(data.GetOrdinal("Sucursal"));
                     }
 
                     await data.NextResultAsync();
@@ -1181,6 +1190,7 @@ namespace CallCenter.BLL.Services
                         templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
                         templateBase = templateBase.Replace("EstatusText", persona.Estatus);
                         templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
+                        templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
                         templateBase = templateBase.Replace("ResponsableText", asignacionIncidenciaEnviada.NombreAgente);
                         templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
                         templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);

@@ -1,6 +1,32 @@
 [
   {
     "ContainingType": "CallCenter.Api.Controllers.AdministradorController",
+    "Method": "EditarUsuarios",
+    "RelativePath": "api/v1/Administrador/editar-usuario",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTO",
+        "Type": "CallCenter.BLL.DTOs.Catalogos.RegistrarUsuarioAdministradorDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.AdministradorController",
     "Method": "RegistrarUsuarios",
     "RelativePath": "api/v1/Administrador/register-usuario",
     "HttpMethod": "POST",
@@ -259,6 +285,26 @@
     "ReturnTypes": [
       {
         "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.Catalogos.CataAgenteResponsableDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.CatalagosController",
+    "Method": "GetSucursalZonaFinanciera",
+    "RelativePath": "api/v1/Catalagos/get-SucursalZonaFinanciera",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.Catalogos.SucursalZonaDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

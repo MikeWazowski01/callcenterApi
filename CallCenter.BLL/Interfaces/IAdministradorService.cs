@@ -9,7 +9,8 @@ namespace CallCenter.BLL.Interfaces
 {
     public interface IAdministradorService
     {
-        long RegistrarUsuario(RegistrarUsuarioAdministradorDTOs valuesDTO);
+        long RegistrarUsuario(RegistrarUsuarioAdministradorDTOs valuesDTO, int IdUsuario);
+        long EditarUsuario(RegistrarUsuarioAdministradorDTOs valuesDTO, int IdUsuario);
         long UpdatePasswordUsuario(UpdatePasswordValidateDTOs values);
     }
 }

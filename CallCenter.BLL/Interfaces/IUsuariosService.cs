@@ -1,6 +1,7 @@
 ﻿using CallCenter.BLL.DTOs;
 using CallCenter.BLL.DTOs.Catalogos;
 using CallCenter.Common.Helpers.Response;
+using CallCenter.DAL.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;

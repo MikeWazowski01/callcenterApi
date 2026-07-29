@@ -9,3 +9,15 @@ D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Releas
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\refint\CallCenter.Common.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.pdb
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\CallCenter.COMMON\obj\Release\net8.0\ref\CallCenter.Common.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\bin\Release\net8.0\CallCenter.Common.deps.json
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\bin\Release\net8.0\CallCenter.Common.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\bin\Release\net8.0\CallCenter.Common.pdb
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.AssemblyInfoInputs.cache
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.AssemblyInfo.cs
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.csproj.CoreCompileInputs.cache
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.sourcelink.json
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\refint\CallCenter.Common.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\CallCenter.Common.pdb
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Release\net8.0\ref\CallCenter.Common.dll

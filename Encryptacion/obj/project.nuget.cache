@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "pXcQgCYhPMs=",
+  "dgSpecHash": "TKuHEYkukkc=",
   "success": true,
-  "projectFilePath": "D:\\PROYECTOS\\PRO_CONSERVA\\BackEndApi\\CallCenter.Api\\Encryptacion\\Encryptacion.csproj",
+  "projectFilePath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\fabit\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.24\\microsoft.windowsdesktop.app.ref.8.0.24.nupkg.sha512",
-    "C:\\Users\\fabit\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.24\\microsoft.netcore.app.ref.8.0.24.nupkg.sha512",
-    "C:\\Users\\fabit\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.24\\microsoft.aspnetcore.app.ref.8.0.24.nupkg.sha512"
+    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.28\\microsoft.windowsdesktop.app.ref.8.0.28.nupkg.sha512",
+    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.28\\microsoft.netcore.app.ref.8.0.28.nupkg.sha512",
+    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.28\\microsoft.aspnetcore.app.ref.8.0.28.nupkg.sha512"
   ],
   "logs": []
 }

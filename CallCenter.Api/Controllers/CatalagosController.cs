@@ -242,5 +242,18 @@ namespace CallCenter.Api.Controllers
             };
 
         }
+
+        [HttpGet("get-SucursalZonaFinanciera")]
+        public async Task<ActionResult<Response<List<SucursalZonaDTOs>>>> GetSucursalZonaFinanciera()
+        {
+
+            return new Response<List<SucursalZonaDTOs>>
+            {
+                message = "OK",
+                showMessage = true,
+                data = await _catalogoService.GetSucursalZonaFinanciera()
+            };
+
+        }
     }
 }

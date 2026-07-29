@@ -53,6 +53,54 @@
         }
       }
     },
+    "/api/v1/Administrador/editar-usuario": {
+      "post": {
+        "tags": [
+          "Administrador"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarUsuarioAdministradorDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarUsuarioAdministradorDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarUsuarioAdministradorDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Administrador/updatepassword-usuario": {
       "post": {
         "tags": [
@@ -525,6 +573,35 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CataTipoEnvioEmailDTOsListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Catalagos/get-SucursalZonaFinanciera": {
+      "get": {
+        "tags": [
+          "Catalagos"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SucursalZonaDTOsListResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SucursalZonaDTOsListResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SucursalZonaDTOsListResponse"
                 }
               }
             }
@@ -1649,14 +1726,6 @@
             "type": "integer",
             "format": "int32"
           },
-          "IdTipoHomologacionCategoria": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "IdHomologacionCategoria": {
-            "type": "integer",
-            "format": "int32"
-          },
           "Codigo": {
             "type": "string",
             "nullable": true
@@ -2372,10 +2441,6 @@
             "type": "integer",
             "format": "int32"
           },
-          "TipoHomologacion": {
-            "type": "integer",
-            "format": "int32"
-          },
           "Homologacion": {
             "type": "integer",
             "format": "int32"
@@ -2460,6 +2525,14 @@
           },
           "EsCliente": {
             "type": "boolean"
+          },
+          "Sucursal": {
+            "type": "string",
+            "nullable": true
+          },
+          "ZonaFinanciera": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2660,6 +2733,14 @@
         "type": "object",
         "properties": {
           "IdHomologacionCategoria": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IdLlamadaCategoria": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IdCasoCategoria": {
             "type": "integer",
             "format": "int32"
           },
@@ -3336,7 +3417,7 @@
             "type": "string",
             "nullable": true
           },
-          "password": {
+          "Password": {
             "type": "string",
             "nullable": true
           },
@@ -3344,6 +3425,10 @@
             "type": "boolean"
           },
           "IdRol": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IdUsuario": {
             "type": "integer",
             "format": "int32"
           }
@@ -3474,10 +3559,6 @@
             "nullable": true
           },
           "CasoCategorias": {
-            "type": "string",
-            "nullable": true
-          },
-          "TipoHomologacion": {
             "type": "string",
             "nullable": true
           },
@@ -3684,6 +3765,44 @@
         },
         "additionalProperties": false
       },
+      "SucursalZonaDTOs": {
+        "type": "object",
+        "properties": {
+          "IdSucursal": {
+            "type": "string",
+            "nullable": true
+          },
+          "Sucursal": {
+            "type": "string",
+            "nullable": true
+          },
+          "ZonaFinanciera": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SucursalZonaDTOsListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SucursalZonaDTOs"
+            },
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "showMessage": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "TipoHomologacionCategoriaDTOs": {
         "type": "object",
         "properties": {
@@ -3806,6 +3925,10 @@
           "Estatus": {
             "type": "string",
             "nullable": true
+          },
+          "IdRol": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false

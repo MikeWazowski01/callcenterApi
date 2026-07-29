@@ -21,9 +21,11 @@ namespace CallCenter.BLL.DTOs.Catalogos
         public string Usuario { get; set; }
         [StringLength(200)]
         public string NombreUsuario { get; set; }
-        public string password { get; set; }
+        public string Password { get; set; }
         public bool Activo { get; set; }
         public int IdRol { get; set; }
+
+        public int IdUsuario { get; set; }
 
     }
 }

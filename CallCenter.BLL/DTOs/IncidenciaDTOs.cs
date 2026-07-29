@@ -68,6 +68,11 @@ namespace CallCenter.BLL.DTOs
         public string Localidad { get; set; }
         public string Direccion { get; set; }
         public bool EsCliente { get; set; }
+        
+        public string Sucursal { get; set; }
+
+        public string ZonaFinanciera { get; set; }
+
     }
 
     public class DatosPersonalesEnviosEmailDTOs
@@ -75,6 +80,7 @@ namespace CallCenter.BLL.DTOs
         public string Persona { get; set; }
         public string Prioridad { get; set; }
         public string Estatus { get; set; }
+        public string Sucursal { get; set; }
     }
     public class DatosCreditoDTOs
     {
@@ -105,7 +111,7 @@ namespace CallCenter.BLL.DTOs
         public string TipoCategoria { get; set; }
         public int MotivoLlamada { get; set; }
         public int Caso { get; set; }
-        public int TipoHomologacion { get; set; }
+       // public int TipoHomologacion { get; set; }
         public int Homologacion { get; set; }
         public int TipoMotivoAtraso { get; set; }
         public string MotivoAtraso { get; set; }

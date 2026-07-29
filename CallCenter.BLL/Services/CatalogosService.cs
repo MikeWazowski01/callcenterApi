@@ -240,8 +240,8 @@ namespace CallCenter.BLL.Services
                 {
                     IdCasoCategoria = caso.IdCasoCategoria,
                     IdLlamadaCategoria = caso.IdLlamadaCategoria,
-                    IdTipoHomologacionCategoria = caso.IdTipoHomologacionCategoria,
-                    IdHomologacionCategoria=caso.IdHomologacionCategoria,
+                    //IdTipoHomologacionCategoria = caso.IdTipoHomologacionCategoria,
+                    //IdHomologacionCategoria=caso.IdHomologacionCategoria,
                     Codigo = caso.Codigo
 
                 }).ToList();
@@ -284,6 +284,8 @@ namespace CallCenter.BLL.Services
                 return homologacion.Select(homo => new HomologacionCategoriaDTOs
                 {
                     IdHomologacionCategoria = homo.IdHomologacionCategoria,
+                    IdLlamadaCategoria = homo.IdLlamadaCategoria,
+                    IdCasoCategoria = homo.IdCasoCategoria,
                     Codigo = homo.Codigo
 
                 }).ToList();
@@ -314,6 +316,29 @@ namespace CallCenter.BLL.Services
             catch (Exception ex)
             {
                 throw new ExceptionError("Tuvimos un problema al cargar los datos de los Tipos de Envios:" + ex.Message, null, HttpStatusCode.Found);
+            }
+        }
+
+        public async Task<List<SucursalZonaDTOs>> GetSucursalZonaFinanciera()
+        {
+            try
+            {
+                var param = new SqlParameter("@Opcion", "SUCURSALZONA");
+
+                var sucursal = await _uw.SucursalZona.ExecuteStoredProcedureAsync("EXEC uspGetCatalogos @Opcion", param);
+
+                return sucursal.Select(sucursal => new SucursalZonaDTOs
+                {
+                    IdSucursal = sucursal.IdSucursal,
+                    Sucursal = sucursal.Sucursal,
+                    ZonaFinanciera =sucursal.ZonaFinanciera
+
+                }).ToList();
+
+            }
+            catch (Exception ex)
+            {
+                throw new ExceptionError("Tuvimos un problema al cargar los datos de las Sucursales:" + ex.Message, null, HttpStatusCode.Found);
             }
         }
 

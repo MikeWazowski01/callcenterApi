@@ -44,6 +44,7 @@ namespace CallCenter.DAL.Context
         public DbSet<TipoHomologacionCategoria> TipoHomologacionCategoria { get; set; }
         public DbSet<HomologacionCategoria> HomologacionCategoria { get; set; }
         public DbSet<TipoMotivoAtraso> TipoMotivoAtraso { get; set; }
+        public DbSet<SucursalZona> SucursalZona { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -52,6 +53,7 @@ namespace CallCenter.DAL.Context
             modelBuilder.Entity<Catalogos>().HasNoKey();
             modelBuilder.Entity<ReportePrioridadEstatus>().HasNoKey();
             modelBuilder.Entity<PerfilUsuario>().HasNoKey();
+            modelBuilder.Entity<HomologacionCategoria>().HasNoKey();
             modelBuilder.Entity<AsignacionIncidenciaEnviada>()
     .Property(t => t.FechaEnvio)
     .HasColumnType("datetime");

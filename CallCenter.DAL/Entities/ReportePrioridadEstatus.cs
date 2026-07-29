@@ -39,7 +39,7 @@ namespace CallCenter.DAL.Entities
         public string CompromisoMejora { get; set; }
         public string MotivoLlamada { get; set; }
         public string CasoCategorias { get; set; }
-        public string TipoHomologacion { get; set; }
+        //public string TipoHomologacion { get; set; }
         public string Homologacion { get; set; }
         public string AuditoriaRiesgos { get; set; }
         public string RecibeSeguimiento { get; set; }

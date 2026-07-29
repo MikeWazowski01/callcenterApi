@@ -25,13 +25,33 @@ namespace CallCenter.Api.Controllers
         [HttpPost("register" + _table)]
         public ActionResult<Response<long>> RegistrarUsuarios(RegistrarUsuarioAdministradorDTOs valuesDTO)
         {
+            var userId = User.FindFirst("IdUsuario")?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized("No se pudo obtener el IdUsuario del token");
+
             return new Response<long>
             {
-                data = _adminService.RegistrarUsuario(valuesDTO),
+                data = _adminService.RegistrarUsuario(valuesDTO, int.Parse(userId)),
                 message = "Usuario Creado Exitosamente",
                 showMessage = true
             };
         }
+
+        [HttpPost("editar" + _table)]
+        public ActionResult<Response<long>> EditarUsuarios(RegistrarUsuarioAdministradorDTOs valuesDTO)
+        {
+            var userId = User.FindFirst("IdUsuario")?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized("No se pudo obtener el IdUsuario del token");
+
+            return new Response<long>
+            {
+                data = _adminService.EditarUsuario(valuesDTO, int.Parse(userId)),
+                message = "Usuario Creado Exitosamente",
+                showMessage = true
+            };
+        }
+
         [HttpPost("updatepassword" + _table)]
         public ActionResult<Response<long>> UpdatePasswordUsuario(UpdatePasswordValidateDTOs valuesDTO)
         {

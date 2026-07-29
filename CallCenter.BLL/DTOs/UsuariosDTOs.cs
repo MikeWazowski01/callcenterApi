@@ -15,5 +15,7 @@ namespace CallCenter.BLL.DTOs
         public DateTime FechaRegistro { get; set; }
         public string Estatus { get; set; }
 
+        public int IdRol { get; set; }
+
     }
 }

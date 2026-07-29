@@ -79,7 +79,7 @@ namespace CallCenter.BLL.Services
                         CompromisoMejora = reporte.CompromisoMejora,
                         MotivoLlamada = reporte.MotivoLlamada,
                         CasoCategorias = reporte.CasoCategorias,
-                        TipoHomologacion = reporte.TipoHomologacion,
+                        //TipoHomologacion = reporte.TipoHomologacion,
                         Homologacion = reporte.Homologacion,
                         AuditoriaRiesgos = reporte.AuditoriaRiesgos,
                         RecibeSeguimiento = reporte.RecibeSeguimiento,

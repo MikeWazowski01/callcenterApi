@@ -16,6 +16,8 @@ namespace CallCenter.DAL.Entities
         public string Email { get; set; }
         public DateTime FechaRegistro { get; set; }
         public bool Activo { get; set; }
+
+        public int IdRol { get; set; }
         public int TotalRegistros { get; set; }
     }
 }

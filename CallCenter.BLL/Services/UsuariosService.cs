@@ -5,8 +5,13 @@ using CallCenter.Common.Exceptions;
 using CallCenter.Common.Helpers.Response;
 using CallCenter.DAL.Entities;
 using CallCenter.ToolsEF.UnitOfWork;
+using MailKit.Security;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using MimeKit;
+using MimeKit.Text;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -55,8 +60,9 @@ namespace CallCenter.BLL.Services
                         Usuario = usuario.Login,
                         NombreUsuario = usuario.NombreUsuario,
                         Email = usuario.Email,
-                        Estatus = usuario.Activo == true ? "ACTIVO" : "INACTIVO",
-                        FechaRegistro = usuario.FechaRegistro
+                        Estatus = usuario.Activo == true ? "ACTIVO" : "ELIMINADO",
+                        FechaRegistro = usuario.FechaRegistro,
+                        IdRol = usuario.IdRol
                     };
                 }).ToList();
 
@@ -127,8 +133,6 @@ namespace CallCenter.BLL.Services
                 throw new ExceptionError("Tuvimos un problema al actualizar el perfil del usuario." + ex.Message, null, HttpStatusCode.Found);
             }
         }
-
-
 
     }
 }

@@ -1,0 +1,12 @@
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\bin\Debug\net8.0\CallCenter.ToolsEF.deps.json
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\bin\Debug\net8.0\CallCenter.ToolsEF.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\bin\Debug\net8.0\CallCenter.ToolsEF.pdb
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.AssemblyInfoInputs.cache
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.AssemblyInfo.cs
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.csproj.CoreCompileInputs.cache
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.sourcelink.json
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\refint\CallCenter.ToolsEF.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\CallCenter.ToolsEF.pdb
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.ToolsEF\obj\Debug\net8.0\ref\CallCenter.ToolsEF.dll

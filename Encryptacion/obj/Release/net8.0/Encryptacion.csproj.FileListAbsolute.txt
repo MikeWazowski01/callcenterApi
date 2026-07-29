@@ -9,3 +9,15 @@ D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\refint\Encryptacion.dll
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\Encryptacion.pdb
 D:\PROYECTOS\PRO_CONSERVA\BackEndApi\CallCenter.Api\Encryptacion\obj\Release\net8.0\ref\Encryptacion.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\bin\Release\net8.0\Encryptacion.deps.json
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\bin\Release\net8.0\Encryptacion.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\bin\Release\net8.0\Encryptacion.pdb
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.AssemblyInfoInputs.cache
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.AssemblyInfo.cs
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.csproj.CoreCompileInputs.cache
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.sourcelink.json
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\refint\Encryptacion.dll
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\Encryptacion.pdb
+C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\Encryptacion\obj\Release\net8.0\ref\Encryptacion.dll

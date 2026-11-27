@@ -10,14 +10,17 @@ using Encryptacion.Interface;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using MimeKit;
 using MimeKit.Text;
 using Newtonsoft.Json;
 using Org.BouncyCastle.Asn1.Cms;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -117,13 +120,15 @@ namespace CallCenter.BLL.Services
 
         }
 
-        public async Task<List<GraficaIncidenciaDTOs>> GetGraficaIncidencia(int IdUser)
+        public async Task<List<GraficaIncidenciaDTOs>> GetGraficaIncidencia(FiltrosDashboardDTOs valuesDTOs,int IdUser)
         {
             try
             {
                 var parametros = new List<SqlParameter>
                   {
-                     new SqlParameter("@UserId", IdUser)
+                    new SqlParameter("@UserId", IdUser),
+                    new SqlParameter("@FechaInicio", valuesDTOs.FechaInicio ?? (object)DBNull.Value),
+                     new SqlParameter("@FechaFin", valuesDTOs.FechaFin ?? (object)DBNull.Value),
 
                 };
 
@@ -290,7 +295,7 @@ namespace CallCenter.BLL.Services
                 }
 
                 var fecha = DateTime.UtcNow;
-
+                string IdMessageOrigin = "";
                 string fechaSeguimiento = "N/A";
                 if(seguimientosIncidencia.Count > 0)
                  fechaSeguimiento  = System.Globalization.CultureInfo.CurrentCulture.TextInfo
@@ -343,32 +348,25 @@ namespace CallCenter.BLL.Services
                                 templateBase = templateBase.Replace("SeguimientoText", seguimientosIncidencia[0].Descripcion);
                             else
                                 templateBase = templateBase.Replace("SeguimientoText", "N/A");
-                            //para Outllokk
 
-                            // 1. Crear el objeto del mensaje
                             var email = new MimeMessage();
-
-                            // Remitente (Tu cuenta de correo)
+                       
                             email.From.Add(MailboxAddress.Parse(email_config));
 
-                            // Destinatario
-                            //email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
+                            // Destinatario PROD
+                           // email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                            email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
                             foreach (var envioCorreo in asignacionIncidenciaEnviada)
                             {
-                                email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
+                           
                                 if (envioCorreo.IdTipoEnvio == 1)
-                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
-                                // email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                   email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
                                 else if(envioCorreo.IdTipoEnvio==2)
-                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
-                                // email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                   email.Cc.Add(MailboxAddress.Parse(envioCorreo.Email));                               
 
                             }
-                                
-
                             // Asunto
-                            email.Subject = "Avisos Call Center";
-
+                            email.Subject = "[Folio #" + datosIncidencia.Folio + "]";
                             // Cuerpo del mensaje (Puede ser texto plano o HTML)
                             email.Body = new TextPart(TextFormat.Html)
                             {
@@ -381,15 +379,21 @@ namespace CallCenter.BLL.Services
                             try
                             {
                                 smtp.ServerCertificateValidationCallback = (s, c, h, e) => true;
-                                // Gmail utiliza el puerto 587 con seguridad StartTls smtp.gmail.com
-                                //outlod smtp.office365.com
-                                await smtp.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.StartTls);
 
-                                // AQUÍ USAS TU CORREO Y LA CONTRASEÑA DE 16 CARACTERES QUE GENERASTE EN GOOGLE
+                                string idUnico = Guid.NewGuid().ToString();
+                                email.MessageId = $"{idUnico}@conserva.com.mx";
+
+                                await smtp.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.SslOnConnect);
+
                                 await smtp.AuthenticateAsync(email_config, password_config);
 
                                 // Enviar el correo
                                 await smtp.SendAsync(email);
+
+                                
+
+                                IdMessageOrigin = email.MessageId;
+
                                 Console.WriteLine("¡Correo enviado con éxito!");
                             }
                             catch (Exception ex)
@@ -418,6 +422,16 @@ namespace CallCenter.BLL.Services
                                 await using var enviado = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditAsignacionIncidenciaEnviada", paramCorreo);
 
                             }
+
+                            var paramCorreoId = new List<SqlParameter>
+                                 {
+                                    new SqlParameter("@IdIncidencia",  datosIncidencia.IdIncidencia),
+                                    new SqlParameter("@IdMessageEmail",  IdMessageOrigin),
+                                };
+
+                           
+                            await using var idemail = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditIncidenciaIdMessageEmail", paramCorreoId);
+
                         }
 
            
@@ -486,6 +500,8 @@ namespace CallCenter.BLL.Services
         {
             try
             {
+                //Validamos primero que si existe es diferente el responsable y los agententes si no les enviamos el correo
+
 
                 CreateIncidenciaDTOs addIncidencia = new CreateIncidenciaDTOs();
 
@@ -550,6 +566,7 @@ namespace CallCenter.BLL.Services
                         datosIncidencia.Compromiso = data.GetString(data.GetOrdinal("Compromiso"));
                         datosIncidencia.Satisfaccion = data.GetString(data.GetOrdinal("Satisfaccion"));
                         datosIncidencia.Estatus = data.GetInt32(data.GetOrdinal("Estatus"));
+                        datosIncidencia.CodigoEstatus = data.GetString(data.GetOrdinal("CodigoEstatus"));
                         datosIncidencia.FechaFin = data.GetString(data.GetOrdinal("FechaFin"));
                         datosIncidencia.FechaInicio = data.GetString(data.GetOrdinal("FechaInicio"));
                         datosIncidencia.HoraFin = data.GetString(data.GetOrdinal("HoraFin"));
@@ -558,7 +575,10 @@ namespace CallCenter.BLL.Services
                         datosIncidencia.AnalisisOrigen = data.GetString(data.GetOrdinal("AnalisisOrigen"));
                         datosIncidencia.Prioridad = data.GetInt32(data.GetOrdinal("Prioridad"));
                         datosIncidencia.TipoCategoria = data.GetString(data.GetOrdinal("TipoCategoria"));
-
+                        datosIncidencia.IdMessageEmail = data.GetString(data.GetOrdinal("IdMessageEmail"));
+                        datosIncidencia.FechaFinalizacion = data.GetDateTime(data.GetOrdinal("FechaFinalizacion"));
+                        datosIncidencia.CambioResponsable = data.GetString(data.GetOrdinal("CambioResponsable"));
+                        datosIncidencia.EmailResponsable = data.GetString(data.GetOrdinal("EmailResponsable"));
                     }
                      await data.NextResultAsync();
 
@@ -571,7 +591,7 @@ namespace CallCenter.BLL.Services
                                 IdSeguimiento = data.GetInt32(data.GetOrdinal("IdSeguimiento")),
                                 IdIncidencia = data.GetInt32(data.GetOrdinal("IdIncidencia")),
                                 FechaRegistro = data.GetDateTime(data.GetOrdinal("FechaRegistro")),
-                                Descripcion = data.GetString(data.GetOrdinal("Descripcion"))//,
+                                Descripcion = data.GetString(data.GetOrdinal("Descripcion")),
                                 //TipoSeguimiento = data.GetInt32(data.GetOrdinal("TipoSeguimiento")),
                             });
                         }
@@ -614,6 +634,7 @@ namespace CallCenter.BLL.Services
 
                 var fecha = DateTime.UtcNow;
                 string fechaSeguimiento = "N/A";
+                string fechaFinalizacion = "";
                 
                 if(seguimientosIncidencia.Count > 0)
                 fechaSeguimiento = System.Globalization.CultureInfo.CurrentCulture.TextInfo
@@ -625,14 +646,55 @@ namespace CallCenter.BLL.Services
 
                     if (datosIncidencia.IdIncidencia > 0)
                     {
-                        //Registramos los Agentes Asignados
-                        if (asignacionIncidenciaEnviada.Count > 0)
+                        foreach( var agente in valuesDTOs.DatosAgenteAsignado)
                         {
+                            if (agente.IdAsignacionEnviada == 0)
+                            {
+                         
+                                ReenviarEmailDTOs reenviarhistorial = new ReenviarEmailDTOs();
+                                reenviarhistorial.IdIncidencia = datosIncidencia.IdIncidencia;
+                                reenviarhistorial.IdAsignacionEnviada = 0;
+                                reenviarhistorial.IdTipoEnvio = agente.IdTipoEnvio;
+                                reenviarhistorial.IdSeguimiento = seguimientosIncidencia.Count > 0 ? seguimientosIncidencia[0].IdSeguimiento : 0;
+                                reenviarhistorial.Email = agente.Email;// "fgarcia@grupoconserva.mx";//agente.Email// datosIncidencia.EmailResponsable;
+
+                                bool envio = await ReenviarEmail(reenviarhistorial, userId);
+                            }
+                        }
+
+                        if(datosIncidencia.CambioResponsable == "SI" && datosIncidencia.EmailResponsable != "")
+                        {
+                            
+                            ReenviarEmailDTOs reenviarhistorial = new ReenviarEmailDTOs();
+                            reenviarhistorial.IdIncidencia = datosIncidencia.IdIncidencia;
+                            reenviarhistorial.IdAsignacionEnviada = 0;
+                            reenviarhistorial.IdTipoEnvio = 1;
+                            reenviarhistorial.IdSeguimiento = seguimientosIncidencia.Count > 0 ? seguimientosIncidencia[0].IdSeguimiento : 0;
+                            reenviarhistorial.Email = datosIncidencia.EmailResponsable;// ;
+
+                            bool envio = await ReenviarEmail(reenviarhistorial, userId);
+                        }
+                
+                        //Registramos los Agentes Asignados
+                        if (asignacionIncidenciaEnviada.Count > 0 || datosIncidencia.CodigoEstatus == "FINALIZADO")
+                        {
+                            string templete_name = "NUEVO_SEGUIMIENTO_TEMPLATE";
+
+                            if (datosIncidencia.CodigoEstatus == "FINALIZADO")
+                            {
+                                fechaFinalizacion = System.Globalization.CultureInfo.CurrentCulture.TextInfo
+                                      .ToTitleCase(datosIncidencia.FechaFinalizacion.ToString("dd 'de' MMMM, yyyy", new System.Globalization.CultureInfo("es-MX")));
+
+                                templete_name = "INCIDENCIA_FINALIZADA_TEMPLATE";
+
+                            }
+                            
+
                             string email_config = await ObtenerConfiguracionGeneral("EMAIL_CALLCENTER");
 
                             string password_config = await ObtenerConfiguracionGeneral("PASS_EMAIL_CALLCENTER");
 
-                            string template_config = await ObtenerConfiguracionGeneral("NUEVA_INCIDENCIA_TEMPLATE");
+                            string template_config =  await ObtenerConfiguracionGeneral(templete_name);
 
                             string smtp_config = await ObtenerConfiguracionGeneral("SMTP_EMAIL_CALLCENTER");
 
@@ -652,45 +714,107 @@ namespace CallCenter.BLL.Services
                             string estado = "ENVIADO";
                             string errorMensaje = "";
 
-                            string templateBase = template_config.Replace("FolioText", datosIncidencia.Folio);
-                            templateBase = templateBase.Replace("CategoriaText", datosIncidencia.TipoCategoria);
-                            templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
-                            templateBase = templateBase.Replace("EstatusText", persona.Estatus);
-                            templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
-                            templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
-                            templateBase = templateBase.Replace("ResponsableText", datosIncidencia.NombreResponsable);
-                            templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
-                            templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
-                            templateBase = templateBase.Replace("FechaInicioText", datosIncidencia.FechaInicio + ' ' + datosIncidencia.HoraInicio);
-                            templateBase = templateBase.Replace("FechaFinText", datosIncidencia.FechaFin + ' ' + datosIncidencia.HoraFin);
+
+                            string IdMessageOrigin = "";
+
+                            string templateBase = template_config.Replace("FolioText", System.Net.WebUtility.HtmlEncode(datosIncidencia.Folio ?? string.Empty));
+                            templateBase = templateBase.Replace("CategoriaText", System.Net.WebUtility.HtmlEncode(datosIncidencia.TipoCategoria ?? string.Empty));
+                            templateBase = templateBase.Replace("PrioridadText", System.Net.WebUtility.HtmlEncode(persona.Prioridad ?? string.Empty));
+                            templateBase = templateBase.Replace("EstatusText", System.Net.WebUtility.HtmlEncode(persona.Estatus ?? string.Empty));
+                            templateBase = templateBase.Replace("SolicitanteText", System.Net.WebUtility.HtmlEncode(persona.Persona ?? string.Empty));
+                            templateBase = templateBase.Replace("SucursalText", System.Net.WebUtility.HtmlEncode(persona.Sucursal ?? string.Empty));
+                            templateBase = templateBase.Replace("ResponsableText", System.Net.WebUtility.HtmlEncode(datosIncidencia.NombreResponsable ?? string.Empty));
+                            templateBase = templateBase.Replace("FechaSeguimientoText", System.Net.WebUtility.HtmlEncode(fechaSeguimiento ?? string.Empty));
+                            if(datosIncidencia.CodigoEstatus == "FINALIZADO")
+                                templateBase = templateBase.Replace("FechaFinalizacionText", System.Net.WebUtility.HtmlEncode(fechaFinalizacion ?? string.Empty));
+                            templateBase = templateBase.Replace("DetalleText", System.Net.WebUtility.HtmlEncode(datosIncidencia.DescripcionIncidencia ?? string.Empty ));
+                            templateBase = templateBase.Replace("FechaInicioText", System.Net.WebUtility.HtmlEncode(datosIncidencia.FechaInicio ?? string.Empty) + ' ' + System.Net.WebUtility.HtmlEncode(datosIncidencia.HoraInicio ?? string.Empty));
+                            templateBase = templateBase.Replace("FechaFinText", System.Net.WebUtility.HtmlEncode(datosIncidencia.FechaFin ?? string.Empty) + ' ' + System.Net.WebUtility.HtmlEncode(datosIncidencia.HoraFin ?? string.Empty));
                             if (seguimientosIncidencia.Count > 0)
                                 templateBase = templateBase.Replace("SeguimientoText", seguimientosIncidencia[0].Descripcion);
                             else
                                 templateBase = templateBase.Replace("SeguimientoText", "N/A");
 
 
-                            // 1. Crear el objeto del mensaje
                             var email = new MimeMessage();
 
-                            // Remitente (Tu cuenta de Gmail)
                             email.From.Add(MailboxAddress.Parse(email_config));
 
-                            // Destinatario
-                            // email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
+                            email.To.Clear();
+                            email.Cc.Clear();
+
+                            // Destinatario PROD
+                            email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));//simulando callcenter
+                            //email.To.Add(MailboxAddress.Parse("garcia.toledo.fabian@gmail.com"));//responsable
                             foreach (var envioCorreo in asignacionIncidenciaEnviada)
                             {
-                                email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
+                               
                                 if (envioCorreo.IdTipoEnvio == 1)
                                     email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
-                                // email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
                                 else if (envioCorreo.IdTipoEnvio == 2)
-                                    email.To.Add(MailboxAddress.Parse(envioCorreo.Email));
-                                //email.Cc.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                                    email.Cc.Add(MailboxAddress.Parse(envioCorreo.Email));//agnenta agregdoa
                             }
-                               
-                            // Asunto
-                            email.Subject = "Avisos Call Center";
+                            
 
+                            // Asunto
+                            email.Subject = "[Folio #" + datosIncidencia.Folio + "]" ;
+
+                            // Si en la BD lo guardaste solo como el texto, le agregamos los <>
+                            string formatoId = datosIncidencia.IdMessageEmail.StartsWith("<") ? datosIncidencia.IdMessageEmail : $"<{datosIncidencia.IdMessageEmail}>";
+
+                            //REferencias
+                            string formatoInReplyTo = "";
+                            string formatoReferences = "";
+
+                            if (!string.IsNullOrEmpty(datosIncidencia.IdMessageEmail))
+                            {
+                                // 2. Separamos la cadena por comas para obtener cada ID individual
+                                var listaIds = datosIncidencia.IdMessageEmail.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+
+                                var idsFormateados = new List<string>();
+
+                                foreach (var id in listaIds)
+                                {
+                                    string idLimpio = id.Trim();
+
+                                    // Nos aseguramos de que cada ID tenga sus signos < >
+                                    if (!idLimpio.StartsWith("<")) idLimpio = "<" + idLimpio;
+                                    if (!idLimpio.EndsWith(">")) idLimpio = idLimpio + ">";
+
+                                    idsFormateados.Add(idLimpio);
+                                }
+
+                                // 3. El InReplyTo DEBE ser estrictamente EL ÚLTIMO mensaje de la cadena
+                                if (idsFormateados.Count > 0)
+                                {
+                                    formatoInReplyTo = idsFormateados[idsFormateados.Count - 1];
+                                }
+
+                                // 4. El References DEBE ser TODOS los IDs separados por un ESPACIO EN BLANCO (no por comas)
+                                // Ejemplo resultante: " "
+                                formatoReferences = string.Join(" ", idsFormateados);
+                            }
+                            //finreferencias
+                            if (!string.IsNullOrEmpty(formatoInReplyTo))
+                            {
+                                email.Headers.Remove(HeaderId.InReplyTo);
+                                email.Headers.Add(HeaderId.InReplyTo, formatoInReplyTo);
+                            }
+
+                            if (!string.IsNullOrEmpty(formatoReferences))
+                            {
+                                email.Headers.Remove(HeaderId.References);
+                                email.Headers.Add(HeaderId.References, formatoReferences);
+                            }
+
+                            /*email.Headers.Remove(HeaderId.InReplyTo);
+                            email.Headers.Add(HeaderId.InReplyTo, formatoId);
+
+                            // References debe contener el ID al que responde
+                            email.Headers.Remove(HeaderId.References);
+                            email.Headers.Add(HeaderId.References, formatoId);
+
+                            */
                             // Cuerpo del mensaje (Puede ser texto plano o HTML)
                             email.Body = new TextPart(TextFormat.Html)
                             {
@@ -703,14 +827,19 @@ namespace CallCenter.BLL.Services
                             try
                             {
                                 smtp.ServerCertificateValidationCallback = (s, c, h, e) => true;
-                                // Gmail utiliza el puerto 587 con seguridad StartTls
-                                await smtp.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.StartTls);
 
-                                // AQUÍ USAS TU CORREO Y LA CONTRASEÑA DE 16 CARACTERES QUE GENERASTE EN GOOGLE
+                                string idUnico = Guid.NewGuid().ToString();
+                                email.MessageId = $"{idUnico}@conserva.com.mx";
+
+                                await smtp.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.SslOnConnect);
+
                                 await smtp.AuthenticateAsync(email_config, password_config);
 
                                 // Enviar el correo
                                 await smtp.SendAsync(email);
+
+                                IdMessageOrigin = email.MessageId;
+
                                 Console.WriteLine("¡Correo enviado con éxito!");
                             }
                             catch (Exception ex)
@@ -722,6 +851,16 @@ namespace CallCenter.BLL.Services
                                 // Desconectarse limpiamente del servidor
                                 await smtp.DisconnectAsync(true);
                             }
+
+                            var paramCorreoId = new List<SqlParameter>
+                                 {
+                                    new SqlParameter("@IdIncidencia",  datosIncidencia.IdIncidencia),
+                                    new SqlParameter("@IdMessageEmail",  IdMessageOrigin),
+                                };
+
+
+                            await using var idemail = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditIncidenciaIdMessageEmail", paramCorreoId);
+
 
 
                             foreach (var envioCorreo in asignacionIncidenciaEnviada)
@@ -743,6 +882,106 @@ namespace CallCenter.BLL.Services
                             }
                         }
 
+                        //QUITAR solo cuando falle el correo
+                        /*if (datosIncidencia.IdIncidencia ==15)
+                        {
+                            //Registramos los Agentes Asignados
+                            string email_config = await ObtenerConfiguracionGeneral("EMAIL_CALLCENTER");
+
+                            string password_config = await ObtenerConfiguracionGeneral("PASS_EMAIL_CALLCENTER");
+
+                            string template_config = await ObtenerConfiguracionGeneral("NUEVA_INCIDENCIA_TEMPLATE");
+
+                            string smtp_config = await ObtenerConfiguracionGeneral("SMTP_EMAIL_CALLCENTER");
+
+                            int puerto_config = Convert.ToInt32(await ObtenerConfiguracionGeneral("PUERTO_EMAIL_CALLCENTER"));
+
+                            if (email_config.Length <= 0 || password_config.Length <= 0 || template_config.Length <= 0)
+                            {
+                                throw new ExceptionError("Tuvimos un problema al cargar las configuraciones del correo ", null, HttpStatusCode.Found);
+                            }
+                            else
+                            {
+                                string key = _config["ConfigSecret:Key"];
+                                email_config = _desencryptacionService.DesencryptarValor(email_config, key);
+                                password_config = _desencryptacionService.DesencryptarValor(password_config, key);
+                            }
+
+                           
+                                string estado = "ENVIADO";
+                                string errorMensaje = "";
+
+                                string templateBase = template_config.Replace("FolioText", datosIncidencia.Folio);
+                                templateBase = templateBase.Replace("CategoriaText", datosIncidencia.TipoCategoria);
+                                templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
+                                templateBase = templateBase.Replace("EstatusText", persona.Estatus);
+                                templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
+                                templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
+                                templateBase = templateBase.Replace("ResponsableText", datosIncidencia.NombreResponsable);
+                                templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
+                                templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
+                                templateBase = templateBase.Replace("FechaInicioText", datosIncidencia.FechaInicio + ' ' + datosIncidencia.HoraInicio);
+                                templateBase = templateBase.Replace("FechaFinText", datosIncidencia.FechaFin + ' ' + datosIncidencia.HoraFin);
+                                if (seguimientosIncidencia.Count > 0)
+                                    templateBase = templateBase.Replace("SeguimientoText", seguimientosIncidencia[0].Descripcion);
+                                else
+                                    templateBase = templateBase.Replace("SeguimientoText", "N/A");
+
+
+                                var email = new MimeMessage();
+
+                            email.From.Add(MailboxAddress.Parse(email_config));
+
+                            // Destinatario PRO
+                            email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
+                            //Copia                        
+                           // emailNuevo.To.Add(MailboxAddress.Parse(asignacionIncidenciaEnviada.Email));
+
+
+                            // Asunto
+                            email.Subject = "[Folio #" + datosIncidencia.Folio + "]";
+
+                            string formato = datosIncidencia.IdMessageEmail.StartsWith("<") ? datosIncidencia.IdMessageEmail : $"<{datosIncidencia.IdMessageEmail}>";
+
+                            email.Headers.Remove(HeaderId.InReplyTo);
+                            email.Headers.Add(HeaderId.InReplyTo, formato);
+
+                            // References debe contener el ID al que responde
+                            email.Headers.Remove(HeaderId.References);
+                            email.Headers.Add(HeaderId.References, formato);
+
+                            email.Body = new TextPart(TextFormat.Html)
+                            {
+                                Text = templateBase
+                            };
+
+                            // 2. Configurar el cliente SMTP de MailKit
+                            using var smtpNueva = new MailKit.Net.Smtp.SmtpClient();
+
+                            try
+                            {
+                                smtpNueva.ServerCertificateValidationCallback = (s, c, h, e) => true;
+
+                                await smtpNueva.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.SslOnConnect);
+
+
+                                await smtpNueva.AuthenticateAsync(email_config, password_config);
+
+                                // Enviar el correo
+                                await smtpNueva.SendAsync(email);
+                                Console.WriteLine("¡Correo enviado con éxito!");
+                                //result = true;
+                            }
+                            catch (Exception ex)
+                            {
+                                Console.WriteLine($"Error al enviar el correo: {ex.Message}");
+                            }
+                            finally
+                            {
+                                // Desconectarse limpiamente del servidor
+                                await smtpNueva.DisconnectAsync(true);
+                            }
+                        }*/
                         //var result = await _incidenciaService.GetGraficaIncidencia();
                         var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "ArchivosCallCenter");
 
@@ -1038,6 +1277,7 @@ namespace CallCenter.BLL.Services
             {
 
                 bool result = false;
+
                 var seguimientosIncidencia = new List<DatosSeguimientoDTOs>();
                 var datosIncidencia = new DatosIncidenciaDTOs();
                 var persona = new DatosPersonalesEnviosEmailDTOs();
@@ -1048,11 +1288,13 @@ namespace CallCenter.BLL.Services
                   {
                      new SqlParameter("@IdIncidencia", valuesDTOs.IdIncidencia),
                      new SqlParameter("@IdAsignacionEnviada", valuesDTOs.IdAsignacionEnviada),
-                     new SqlParameter("@Usuario", userId)
+                     new SqlParameter("@Email",valuesDTOs.Email),
+                     new SqlParameter("@Usuario", userId),
+                     new SqlParameter("@IdSeguimiento", valuesDTOs.IdSeguimiento)
 
                 };
 
-                await using (var data = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditReenviarEmail", parametros))
+                await using (var data = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditReenviarEmailResponsable", parametros))
                 {
                     
 
@@ -1075,6 +1317,7 @@ namespace CallCenter.BLL.Services
                         datosIncidencia.AnalisisOrigen = data.GetString(data.GetOrdinal("AnalisisOrigen"));
                         datosIncidencia.Prioridad = data.GetInt32(data.GetOrdinal("Prioridad"));
                         datosIncidencia.TipoCategoria = data.GetString(data.GetOrdinal("TipoCategoria"));
+                        datosIncidencia.IdMessageEmail = data.GetString(data.GetOrdinal("IdMessageEmail"));
 
                     }
                     await data.NextResultAsync();
@@ -1103,7 +1346,7 @@ namespace CallCenter.BLL.Services
                         persona.Sucursal = data.GetString(data.GetOrdinal("Sucursal"));
                     }
 
-                    await data.NextResultAsync();
+                    /*await data.NextResultAsync();
                     if (data.HasRows)
                     {
                         while (await data.ReadAsync())
@@ -1120,7 +1363,7 @@ namespace CallCenter.BLL.Services
 
 
                         }
-                    }
+                    }*/
                    /* await data.NextResultAsync();
                     if (data.HasRows)
                     {
@@ -1142,18 +1385,20 @@ namespace CallCenter.BLL.Services
                     
                 }
 
-                
+
                 //var configuraciones = await _context.Configuraciones.FirstOrDefaultAsync(p => p.NombreApp == "SEGUIMIENTO");
 
-                if (seguimientosIncidencia.Count > 0)
-                {
-
+                /*  if (seguimientosIncidencia.Count > 0)
+                  {*/
+                string IdMessageOrigin = "";
 
                     string email_config = await ObtenerConfiguracionGeneral("EMAIL_CALLCENTER");
 
                     string password_config = await ObtenerConfiguracionGeneral("PASS_EMAIL_CALLCENTER");
 
-                    string template_config = await ObtenerConfiguracionGeneral("NUEVA_INCIDENCIA_TEMPLATE");
+                    string template_config = await ObtenerConfiguracionGeneral("NUEVO_SEGUIMIENTO_TEMPLATE");
+
+                    string template_config_nueva = await ObtenerConfiguracionGeneral("NUEVA_INCIDENCIA_TEMPLATE");
 
                     string smtp_config = await ObtenerConfiguracionGeneral("SMTP_EMAIL_CALLCENTER");
 
@@ -1178,51 +1423,154 @@ namespace CallCenter.BLL.Services
                                                .ToTitleCase(seguimientosIncidencia[0].FechaRegistro.ToString("dd 'de' MMMM, yyyy", new System.Globalization.CultureInfo("es-MX")));
 
 
-
+                    
                     if (asignacionIncidenciaEnviada.Email != "")
                     {
 
                         string estado = "ENVIADO";
                         string errorMensaje = "";
 
-                        string templateBase = template_config.Replace("FolioText", datosIncidencia.Folio);
-                        templateBase = templateBase.Replace("CategoriaText", datosIncidencia.TipoCategoria);
-                        templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
-                        templateBase = templateBase.Replace("EstatusText", persona.Estatus);
-                        templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
-                        templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
-                        templateBase = templateBase.Replace("ResponsableText", asignacionIncidenciaEnviada.NombreAgente);
-                        templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
-                        templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
-                        templateBase = templateBase.Replace("FechaInicioText", datosIncidencia.FechaInicio + ' ' + datosIncidencia.HoraInicio);
-                        templateBase = templateBase.Replace("FechaFinText", datosIncidencia.FechaFin + ' ' + datosIncidencia.HoraFin);
-                        if (seguimientosIncidencia.Count > 0)
-                            templateBase = templateBase.Replace("SeguimientoText", seguimientosIncidencia[0].Descripcion);
-                        else
-                            templateBase = templateBase.Replace("SeguimientoText", "N/A");
+
+                    
 
 
+                    // NUEVA incidencia
+                    string templateBaseNueva = template_config_nueva.Replace("FolioText", datosIncidencia.Folio);
+                    templateBaseNueva = templateBaseNueva.Replace("CategoriaText", datosIncidencia.TipoCategoria);
+                    templateBaseNueva = templateBaseNueva.Replace("PrioridadText", persona.Prioridad);
+                    templateBaseNueva = templateBaseNueva.Replace("EstatusText", persona.Estatus);
+                    templateBaseNueva = templateBaseNueva.Replace("SolicitanteText", persona.Persona);
+                    templateBaseNueva = templateBaseNueva.Replace("SucursalText", persona.Sucursal);
+                    templateBaseNueva = templateBaseNueva.Replace("ResponsableText", asignacionIncidenciaEnviada.NombreAgente);
+                    templateBaseNueva = templateBaseNueva.Replace("FechaSeguimientoText", fechaSeguimiento);
+                    templateBaseNueva = templateBaseNueva.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
+                    templateBaseNueva = templateBaseNueva.Replace("FechaInicioText", datosIncidencia.FechaInicio + ' ' + datosIncidencia.HoraInicio);
+                    templateBaseNueva = templateBaseNueva.Replace("FechaFinText", datosIncidencia.FechaFin + ' ' + datosIncidencia.HoraFin);
+                    if (seguimientosIncidencia.Count > 0)
+                        templateBaseNueva = templateBaseNueva.Replace("SeguimientoText", seguimientosIncidencia[0].Descripcion);
+                    else
+                        templateBaseNueva = templateBaseNueva.Replace("SeguimientoText", "N/A");
+
+
+                    /* var emailNuevo = new MimeMessage();
+
+                     emailNuevo.From.Add(MailboxAddress.Parse(email_config));
+
+                     // Destinatario PRO
+                     emailNuevo.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                     //Copia
+                     //
+                     if (valuesDTOs.IdTipoEnvio == 1)
+                         emailNuevo.To.Add(MailboxAddress.Parse(valuesDTOs.Email));
+                     else if (valuesDTOs.IdTipoEnvio == 2)
+                         emailNuevo.Cc.Add(MailboxAddress.Parse(valuesDTOs.Email));
+
+
+                     // Asunto
+                     emailNuevo.Subject = "[Folio #" + datosIncidencia.Folio + "]";
+
+                     string formato = datosIncidencia.IdMessageEmail.StartsWith("<") ? datosIncidencia.IdMessageEmail : $"<{datosIncidencia.IdMessageEmail}>";
+
+                     emailNuevo.Headers.Remove(HeaderId.InReplyTo);
+                     emailNuevo.Headers.Add(HeaderId.InReplyTo, formato);
+
+                     // References debe contener el ID al que responde
+                     emailNuevo.Headers.Remove(HeaderId.References);
+                     emailNuevo.Headers.Add(HeaderId.References, formato);
+
+                     emailNuevo.Body = new TextPart(TextFormat.Html)
+                     {
+                         Text = templateBaseNueva
+                     };
+
+                     // 2. Configurar el cliente SMTP de MailKit
+                     using var smtpNueva = new MailKit.Net.Smtp.SmtpClient();
+
+                     try
+                     {
+                         smtpNueva.ServerCertificateValidationCallback = (s, c, h, e) => true;
+
+                         await smtpNueva.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.SslOnConnect);
+
+
+                         await smtpNueva.AuthenticateAsync(email_config, password_config);
+
+                         // Enviar el correo
+                         await smtpNueva.SendAsync(emailNuevo);
+                         Console.WriteLine("¡Correo enviado con éxito!");
+                         result = true;
+                     }
+                     catch (Exception ex)
+                     {
+                         Console.WriteLine($"Error al enviar el correo: {ex.Message}");
+                     }
+                     finally
+                     {
+                         // Desconectarse limpiamente del servidor
+                         await smtpNueva.DisconnectAsync(true);
+                     }
+                    */
+
+                    string cadenaSeguimientos = "";
+                    if (seguimientosIncidencia.Count > 0)
+                    {
                         var email = new MimeMessage();
 
                         email.From.Add(MailboxAddress.Parse(email_config));
 
-                        // Destinatario
-                        // email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
-                        //email.To.Add(MailboxAddress.Parse(asignacionIncidenciaEnviada.Email));
-                       // email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
-                        //Copia
-                        email.To.Add(MailboxAddress.Parse("callcenter@grupoconserva.mx"));
-                        email.Cc.Add(MailboxAddress.Parse(asignacionIncidenciaEnviada.Email));
-                        //email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
-                        //email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                        foreach( var seguimiento in seguimientosIncidencia)
+                        {
+                            //Seguimiento ultimo
+                            string templateBase = template_config.Replace("FolioText", datosIncidencia.Folio);
+                            templateBase = templateBase.Replace("CategoriaText", datosIncidencia.TipoCategoria);
+                            templateBase = templateBase.Replace("PrioridadText", persona.Prioridad);
+                            templateBase = templateBase.Replace("EstatusText", persona.Estatus);
+                            templateBase = templateBase.Replace("SolicitanteText", persona.Persona);
+                            templateBase = templateBase.Replace("SucursalText", persona.Sucursal);
+                            templateBase = templateBase.Replace("ResponsableText", asignacionIncidenciaEnviada.NombreAgente);
+                            templateBase = templateBase.Replace("FechaSeguimientoText", fechaSeguimiento);
+                            templateBase = templateBase.Replace("DetalleText", datosIncidencia.DescripcionIncidencia);
+                            templateBase = templateBase.Replace("FechaInicioText", datosIncidencia.FechaInicio + ' ' + datosIncidencia.HoraInicio);
+                            templateBase = templateBase.Replace("FechaFinText", datosIncidencia.FechaFin + ' ' + datosIncidencia.HoraFin);
+                            if (seguimientosIncidencia.Count > 0)
+                                templateBase = templateBase.Replace("SeguimientoText", seguimiento.Descripcion);
+                            else
+                                templateBase = templateBase.Replace("SeguimientoText", "N/A");
+
+                            cadenaSeguimientos += templateBase + "<br>";
+                        }
+
+
+
+                        // Destinatario PRO
+                        //  email.To.Add(MailboxAddress.Parse("fgarcia@grupoconserva.mx"));
+                        //Copiax 
+                        //valuesDTOs.Email = "fgarcia@grupoconserva.mx";
+                        if (valuesDTOs.IdTipoEnvio == 1)
+                            email.To.Add(MailboxAddress.Parse(valuesDTOs.Email));
+                        else if (valuesDTOs.IdTipoEnvio == 2)
+                            email.Cc.Add(MailboxAddress.Parse(valuesDTOs.Email));
+
+
 
                         // Asunto
-                        email.Subject = "Avisos Call Center";
+                        email.Subject = "[Folio #" + datosIncidencia.Folio + "]";
 
+                        // Si en la BD lo guardaste solo como el texto, le agregamos los <>
+                       string formatoId = datosIncidencia.IdMessageEmail.StartsWith("<") ? datosIncidencia.IdMessageEmail : $"<{datosIncidencia.IdMessageEmail}>";
+
+                      /*  email.Headers.Remove(HeaderId.InReplyTo); 
+                        email.Headers.Add(HeaderId.InReplyTo, formatoId);
+
+                        // References debe contener el ID al que responde
+                        email.Headers.Remove(HeaderId.References);
+                        email.Headers.Add(HeaderId.References, formatoId);*/
+
+                        string finalTemplate = cadenaSeguimientos + @"" + templateBaseNueva;
 
                         email.Body = new TextPart(TextFormat.Html)
                         {
-                            Text = templateBase
+                            Text = finalTemplate//cadenaSeguimientos + "<br>" + templateBaseNueva
                         };
 
                         // 2. Configurar el cliente SMTP de MailKit
@@ -1231,14 +1579,25 @@ namespace CallCenter.BLL.Services
                         try
                         {
                             smtp.ServerCertificateValidationCallback = (s, c, h, e) => true;
-                            // Gmail utiliza el puerto 587 con seguridad StartTls
-                            await smtp.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.StartTls);
 
-                            // AQUÍ USAS TU CORREO Y LA CONTRASEÑA DE 16 CARACTERES QUE GENERASTE EN GOOGLE
+                            string idUnico = Guid.NewGuid().ToString();
+                            email.MessageId = $"{idUnico}@conserva.com.mx";
+
+                   
+
+
+
+
+                            await smtp.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.SslOnConnect);
+
+
                             await smtp.AuthenticateAsync(email_config, password_config);
 
                             // Enviar el correo
                             await smtp.SendAsync(email);
+
+
+                            IdMessageOrigin = email.MessageId;
                             Console.WriteLine("¡Correo enviado con éxito!");
                             result = true;
                         }
@@ -1252,27 +1611,107 @@ namespace CallCenter.BLL.Services
                             await smtp.DisconnectAsync(true);
                         }
 
-                        var paramCorreo = new List<SqlParameter>
-                                 {
-                                    new SqlParameter("@IdAsignacionEnviada", asignacionIncidenciaEnviada.IdAsignacionEnviada),
-                                     new SqlParameter("@IdAsignacionIncidencia", asignacionIncidenciaEnviada.IdAsignacionIncidencia),
-                                     new SqlParameter("@Estado", estado),
-                                     new SqlParameter("@MensajeError", errorMensaje),
-                                     new SqlParameter("@Usuario", userId)
+                    
+                    }
+                    else
+                    {
+                        var emailNuevo = new MimeMessage();
 
+                        emailNuevo.From.Add(MailboxAddress.Parse(email_config));
+
+                        // Destinatario PRO
+                        //emailNuevo.To.Add(MailboxAddress.Parse("garcia.toledo.fabian@gmail.com"));
+                        //Copia
+                        //
+                        if (valuesDTOs.IdTipoEnvio == 1)
+                            emailNuevo.To.Add(MailboxAddress.Parse(valuesDTOs.Email));
+                        else if (valuesDTOs.IdTipoEnvio == 2)
+                            emailNuevo.Cc.Add(MailboxAddress.Parse(valuesDTOs.Email));
+
+
+                        // Asunto
+                        emailNuevo.Subject = "[Folio #" + datosIncidencia.Folio + "]";
+
+                        string formato = datosIncidencia.IdMessageEmail.StartsWith("<") ? datosIncidencia.IdMessageEmail : $"<{datosIncidencia.IdMessageEmail}>";
+
+                        emailNuevo.Headers.Remove(HeaderId.InReplyTo);
+                        emailNuevo.Headers.Add(HeaderId.InReplyTo, formato);
+
+                        // References debe contener el ID al que responde
+                        emailNuevo.Headers.Remove(HeaderId.References);
+                        emailNuevo.Headers.Add(HeaderId.References, formato);
+
+                        emailNuevo.Body = new TextPart(TextFormat.Html)
+                        {
+                            Text = templateBaseNueva
+                        };
+
+                        // 2. Configurar el cliente SMTP de MailKit
+                        using var smtpNueva = new MailKit.Net.Smtp.SmtpClient();
+
+                        try
+                        {
+                            smtpNueva.ServerCertificateValidationCallback = (s, c, h, e) => true;
+
+                            await smtpNueva.ConnectAsync(smtp_config, puerto_config, SecureSocketOptions.SslOnConnect);
+
+
+                            await smtpNueva.AuthenticateAsync(email_config, password_config);
+
+                            // Enviar el correo
+                            await smtpNueva.SendAsync(emailNuevo);
+                            Console.WriteLine("¡Correo enviado con éxito!");
+                            result = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Error al enviar el correo: {ex.Message}");
+                        }
+                        finally
+                        {
+                            // Desconectarse limpiamente del servidor
+                            await smtpNueva.DisconnectAsync(true);
+                        }
+                   
+                    }
+
+                    var paramCorreoId = new List<SqlParameter>
+                                 {
+                                    new SqlParameter("@IdIncidencia",  datosIncidencia.IdIncidencia),
+                                    new SqlParameter("@IdMessageEmail",  IdMessageOrigin),
                                 };
 
-                        await using var enviado = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditAsignacionIncidenciaEnviada", paramCorreo);
+
+                    await using var idemail = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspEditIncidenciaIdMessageEmail", paramCorreoId);
+
+                    
+                    /* if(valuesDTOs.IdResponsable == "")
+                     {
+                         var paramCorreo = new List<SqlParameter>
+                                  {
+                                     new SqlParameter("@IdIncidencia", datosIncidencia.IdIncidencia),
+                                      new SqlParameter("@IdAgente", valuesDTOs.IdAgente),
+                                      new SqlParameter("@IdTipoEnvio", valuesDTOs.IdTipoEnvio),
+                                      new SqlParameter("@Sucursal", valuesDTOs.Sucursal),
+                                      new SqlParameter("@Puesto", valuesDTOs.Puesto),
+                                      new SqlParameter("@Email", valuesDTOs.Email),
+                                      new SqlParameter("@UserId", userId)
+
+                                 };
+
+                         await using var enviado = await _uw.procedures.ExecuteStoredProcedureReaderAsync("uspInsertAsignacionIncidenciaEnviada", paramCorreo);
+
+                     }*/
 
 
-                      //  ActualizarEnvioEmail(asignacionIncidenciaEnviada.IdAsignacionEnviada, asignacionIncidenciaEnviada.IdAsignacionIncidencia, estado, errorMensaje, userId);
 
-                    }
+
                 }
+               /* }
                 else
                 {
                     throw new ExceptionError("No se han agregado seguimientos no se envio ningun email.!!", null, HttpStatusCode.Found);
-                }
+                }*/
 
                     return result;
 
@@ -1282,6 +1721,31 @@ namespace CallCenter.BLL.Services
                 throw new ExceptionError("Tuvimos un problema al cargar los datos de las incidencias: " + ex.Message, null, HttpStatusCode.Found);
 
             }
+        }
+
+        public async Task<List<IncidenciaResumenOperativo>> GetResumenOperativo(FiltrosDashboardDTOs valuesDTOs,int UserId)
+        {
+            try
+            {
+          
+                var param = new[]
+                {
+                       new SqlParameter("@UserId", UserId),
+                        new SqlParameter("@FechaInicio", valuesDTOs.FechaInicio ?? (object)DBNull.Value),
+                     new SqlParameter("@FechaFin", valuesDTOs.FechaFin ?? (object)DBNull.Value),
+
+                };
+
+                var incidencias_resumen = await _uw.IncidenciaResumenOperativo.ExecuteStoredProcedureAsync("EXEC uspGetIncidenciasResumenOperativo @UserId", param);
+
+                return incidencias_resumen;
+            }
+            catch (Exception ex)
+            {
+                throw new ExceptionError("Tuvimos un problema al cargar los datos de las incidencias: " + ex.Message, null, HttpStatusCode.Found);
+
+            }
+
         }
 
 
@@ -1296,6 +1760,11 @@ namespace CallCenter.BLL.Services
 
             return valor;
         }
-  
+
+ 
+
     }
+
+  
 }
+

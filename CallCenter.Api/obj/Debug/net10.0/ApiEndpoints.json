@@ -98,6 +98,32 @@
     ]
   },
   {
+    "ContainingType": "CallCenter.Api.Controllers.AlertaController",
+    "Method": "RevisarTicketsProximosAVencer",
+    "RelativePath": "api/v1/Alerta/get-alertas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idIncidencia",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "CallCenter.Api.Controllers.CatalagosController",
     "Method": "GetCasoCategoria",
     "RelativePath": "api/v1/Catalagos/get-casocategoria",
@@ -396,6 +422,32 @@
   },
   {
     "ContainingType": "CallCenter.Api.Controllers.CategoriasController",
+    "Method": "EditarCategoria",
+    "RelativePath": "api/v1/Categorias/editar-categoria",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTO",
+        "Type": "CallCenter.BLL.DTOs.RegistrarEditarCategoraiDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.CategoriasController",
     "Method": "GetEstatus",
     "RelativePath": "api/v1/Categorias/get-categoria",
     "HttpMethod": "GET",
@@ -405,6 +457,58 @@
     "ReturnTypes": [
       {
         "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.Catalogos.CategoriaDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.CategoriasController",
+    "Method": "GetListPrioridad",
+    "RelativePath": "api/v1/Categorias/get-categoria",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTOs",
+        "Type": "CallCenter.BLL.DTOs.PaginacionCategoriasDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Pagination\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.CategoriaListDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.CategoriasController",
+    "Method": "RegistrarCategoria",
+    "RelativePath": "api/v1/Categorias/register-categoria",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTO",
+        "Type": "CallCenter.BLL.DTOs.RegistrarEditarCategoraiDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -431,6 +535,58 @@
     "ReturnTypes": [
       {
         "Type": "CallCenter.Common.Helpers.Response.Pagination\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.ClientesResponse, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.ConfiguracionController",
+    "Method": "EditarConfiguracion",
+    "RelativePath": "api/v1/Configuracion/editar-configuracion",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTO",
+        "Type": "CallCenter.BLL.DTOs.ConfiguracionDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.ConfiguracionController",
+    "Method": "GetListConfiguracion",
+    "RelativePath": "api/v1/Configuracion/get-configuracion",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTOs",
+        "Type": "CallCenter.BLL.DTOs.PaginacionCondfiguracionDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Pagination\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.ConfiguracionListDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -544,7 +700,13 @@
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "valuesDTOs",
+        "Type": "CallCenter.BLL.DTOs.Catalogos.FiltrosDashboardDTOs",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": [
       {
         "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.GraficaIncidenciaDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
@@ -600,6 +762,32 @@
     "ReturnTypes": [
       {
         "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Boolean, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.IncidenciaController",
+    "Method": "GetResumenOperativo",
+    "RelativePath": "api/v1/Incidencia/get-incidencia-resumen-operativo",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTOs",
+        "Type": "CallCenter.BLL.DTOs.Catalogos.FiltrosDashboardDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[CallCenter.BLL.DTOs.CreateIncidenciaDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -780,6 +968,32 @@
   },
   {
     "ContainingType": "CallCenter.Api.Controllers.PrioridadController",
+    "Method": "EditarPrioridad",
+    "RelativePath": "api/v1/Prioridad/editar-prioridad",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTO",
+        "Type": "CallCenter.BLL.DTOs.RegistrareEditarPrioridadDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.PrioridadController",
     "Method": "GetPrioridad",
     "RelativePath": "api/v1/Prioridad/get-prioridad",
     "HttpMethod": "GET",
@@ -789,6 +1003,58 @@
     "ReturnTypes": [
       {
         "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.Catalogos.PrioridadDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.PrioridadController",
+    "Method": "GetListPrioridad",
+    "RelativePath": "api/v1/Prioridad/get-prioridad",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTOs",
+        "Type": "CallCenter.BLL.DTOs.PaginacionPrioridadesDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Pagination\u00601[[System.Collections.Generic.List\u00601[[CallCenter.BLL.DTOs.PrioridadListDTOs, CallCenter.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "CallCenter.Api.Controllers.PrioridadController",
+    "Method": "RegistrarPrioridad",
+    "RelativePath": "api/v1/Prioridad/register-prioridad",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "valuesDTO",
+        "Type": "CallCenter.BLL.DTOs.RegistrareEditarPrioridadDTOs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "CallCenter.Common.Helpers.Response.Response\u00601[[System.Int64, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

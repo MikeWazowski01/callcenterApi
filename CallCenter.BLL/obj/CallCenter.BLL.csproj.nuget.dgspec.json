@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj": {}
+    "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj": {
+    "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj",
+        "projectUniqueName": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj",
         "projectName": "CallCenter.BLL",
-        "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj",
+        "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\CallCenter.BLL.csproj",
         "packagesPath": "C:\\Users\\lenov\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\obj\\",
+        "outputPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.BLL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -34,11 +34,11 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj": {
-                "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj"
+              "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj": {
+                "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj"
               },
-              "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj": {
-                "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj"
+              "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj": {
+                "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj"
               }
             }
           }
@@ -53,7 +53,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net8.0": {
@@ -103,15 +103,15 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             }
           ],
           "frameworkReferences": {
@@ -119,18 +119,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj": {
+    "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj",
+        "projectUniqueName": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj",
         "projectName": "CallCenter.Common",
-        "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj",
+        "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj",
         "packagesPath": "C:\\Users\\lenov\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\obj\\",
+        "outputPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -165,7 +165,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net8.0": {
@@ -185,15 +185,15 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             }
           ],
           "frameworkReferences": {
@@ -201,18 +201,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj": {
+    "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj",
+        "projectUniqueName": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj",
         "projectName": "CallCenter.DAL",
-        "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj",
+        "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\CallCenter.DAL.csproj",
         "packagesPath": "C:\\Users\\lenov\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\obj\\",
+        "outputPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.DAL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -235,8 +235,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj": {
-                "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj"
+              "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj": {
+                "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.COMMON\\CallCenter.Common.csproj"
               }
             }
           }
@@ -251,7 +251,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net8.0": {
@@ -281,15 +281,15 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             }
           ],
           "frameworkReferences": {
@@ -297,18 +297,18 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj": {
+    "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj",
+        "projectUniqueName": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj",
         "projectName": "Encryptacion",
-        "projectPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj",
+        "projectPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\Encryptacion.csproj",
         "packagesPath": "C:\\Users\\lenov\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\obj\\",
+        "outputPath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\Encryptacion\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -343,7 +343,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net8.0": {
@@ -363,15 +363,15 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.28, 8.0.28]"
+              "version": "[8.0.34, 8.0.34]"
             }
           ],
           "frameworkReferences": {
@@ -379,7 +379,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

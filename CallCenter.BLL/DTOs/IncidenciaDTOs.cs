@@ -101,6 +101,7 @@ namespace CallCenter.BLL.DTOs
         public string Compromiso { get; set; }
         public string Satisfaccion { get; set; }
         public int Estatus { get; set; }
+        public string CodigoEstatus { get; set; }
         public string FechaFin { get; set; }
         public string FechaInicio { get; set; }
         public string HoraFin { get; set; }
@@ -116,6 +117,15 @@ namespace CallCenter.BLL.DTOs
         public int TipoMotivoAtraso { get; set; }
         public string MotivoAtraso { get; set; }
         public string OtraLlamada { get; set; }
+
+        public string IdMessageEmail { get; set; }
+
+        public DateTime FechaFinalizacion { get; set; }
+
+        public string CambioResponsable { get; set; }
+
+        public string EmailResponsable { get; set; }
+
     }
 
     public class DatosAgenteAsignadoDTOs
@@ -150,7 +160,8 @@ namespace CallCenter.BLL.DTOs
         public int IdIncidencia { get; set;}
         public DateTime FechaRegistro { get; set; }
         public string Descripcion { get; set; }
-        //public int TipoSeguimiento { get; set; }
+
+       // public int TipoSeguimiento { get; set; }
         public string Registro { get; set; }
         public string Tipo { get; set; }
         public string Categoria { get; set; }

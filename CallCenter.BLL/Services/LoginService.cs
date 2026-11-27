@@ -77,7 +77,7 @@ namespace CallCenter.BLL.Services
             }
             catch (Exception ex)
             {
-                throw new ExceptionError("Le servicio de login ha fallado: .", null, HttpStatusCode.BadRequest);
+                throw new ExceptionError("Le servicio de login ha fallado: ." + ex.Message, null, HttpStatusCode.BadRequest);
 
             }
 

@@ -60,7 +60,7 @@ namespace CallCenter.BLL.Services
                         Usuario = usuario.Login,
                         NombreUsuario = usuario.NombreUsuario,
                         Email = usuario.Email,
-                        Estatus = usuario.Activo == true ? "ACTIVO" : "ELIMINADO",
+                        Estatus = usuario.Activo == true ? "ACTIVO" : "INACTIVO",
                         FechaRegistro = usuario.FechaRegistro,
                         IdRol = usuario.IdRol
                     };

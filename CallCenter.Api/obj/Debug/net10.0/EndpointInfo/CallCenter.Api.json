@@ -178,6 +178,45 @@
         }
       }
     },
+    "/api/v1/Alerta/get-alertas": {
+      "get": {
+        "tags": [
+          "Alerta"
+        ],
+        "parameters": [
+          {
+            "name": "idIncidencia",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Catalagos/get-pais": {
       "get": {
         "tags": [
@@ -636,6 +675,148 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Categorias"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionCategoriasDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionCategoriasDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionCategoriasDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaListDTOsListPagination"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaListDTOsListPagination"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriaListDTOsListPagination"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Categorias/register-categoria": {
+      "post": {
+        "tags": [
+          "Categorias"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarEditarCategoraiDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarEditarCategoraiDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarEditarCategoraiDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Categorias/editar-categoria": {
+      "post": {
+        "tags": [
+          "Categorias"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarEditarCategoraiDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarEditarCategoraiDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrarEditarCategoraiDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/Clientes/get-clientes": {
@@ -679,6 +860,102 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClientesResponseListPagination"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Configuracion/get-configuracion": {
+      "post": {
+        "tags": [
+          "Configuracion"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionCondfiguracionDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionCondfiguracionDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionCondfiguracionDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracionListDTOsListPagination"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracionListDTOsListPagination"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracionListDTOsListPagination"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Configuracion/editar-configuracion": {
+      "post": {
+        "tags": [
+          "Configuracion"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracionDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracionDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracionDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
                 }
               }
             }
@@ -836,6 +1113,25 @@
         "tags": [
           "Incidencia"
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosDashboardDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosDashboardDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosDashboardDTOs"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -853,6 +1149,54 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GraficaIncidenciaDTOsListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Incidencia/get-incidencia-resumen-operativo": {
+      "post": {
+        "tags": [
+          "Incidencia"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosDashboardDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosDashboardDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FiltrosDashboardDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateIncidenciaDTOsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateIncidenciaDTOsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateIncidenciaDTOsResponse"
                 }
               }
             }
@@ -1268,6 +1612,148 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PrioridadDTOsListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Prioridad"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionPrioridadesDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionPrioridadesDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaginacionPrioridadesDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrioridadListDTOsListPagination"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrioridadListDTOsListPagination"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrioridadListDTOsListPagination"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Prioridad/register-prioridad": {
+      "post": {
+        "tags": [
+          "Prioridad"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrareEditarPrioridadDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrareEditarPrioridadDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrareEditarPrioridadDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Prioridad/editar-prioridad": {
+      "post": {
+        "tags": [
+          "Prioridad"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrareEditarPrioridadDTOs"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrareEditarPrioridadDTOs"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrareEditarPrioridadDTOs"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Int64Response"
                 }
               }
             }
@@ -2029,6 +2515,57 @@
         },
         "additionalProperties": false
       },
+      "CategoriaListDTOs": {
+        "type": "object",
+        "properties": {
+          "IdCategoria": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CategoriaListDTOsListPagination": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoriaListDTOs"
+            },
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "ClientesDTOs": {
         "type": "object",
         "properties": {
@@ -2154,6 +2691,71 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ClientesResponse"
+            },
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConfiguracionDTOs": {
+        "type": "object",
+        "properties": {
+          "IdConfiguracion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Valor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConfiguracionListDTOs": {
+        "type": "object",
+        "properties": {
+          "IdConfiguracion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Valor": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ConfiguracionListDTOsListPagination": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfiguracionListDTOs"
             },
             "nullable": true
           },
@@ -2401,6 +3003,10 @@
             "type": "integer",
             "format": "int32"
           },
+          "CodigoEstatus": {
+            "type": "string",
+            "nullable": true
+          },
           "FechaFin": {
             "type": "string",
             "nullable": true
@@ -2454,6 +3060,22 @@
             "nullable": true
           },
           "OtraLlamada": {
+            "type": "string",
+            "nullable": true
+          },
+          "IdMessageEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "FechaFinalizacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "CambioResponsable": {
+            "type": "string",
+            "nullable": true
+          },
+          "EmailResponsable": {
             "type": "string",
             "nullable": true
           }
@@ -2679,6 +3301,22 @@
           },
           "showMessage": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FiltrosDashboardDTOs": {
+        "type": "object",
+        "properties": {
+          "FechaInicio": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "FechaFin": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -3077,6 +3715,28 @@
         },
         "additionalProperties": false
       },
+      "PaginacionCategoriasDTOs": {
+        "type": "object",
+        "properties": {
+          "PageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "PageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Categoria": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "PaginacionClientesDTOs": {
         "type": "object",
         "properties": {
@@ -3106,6 +3766,28 @@
           },
           "GFCLICAG": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginacionCondfiguracionDTOs": {
+        "type": "object",
+        "properties": {
+          "PageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "PageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Valor": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "boolean",
             "nullable": true
           }
         },
@@ -3150,6 +3832,32 @@
           "Estatus": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginacionPrioridadesDTOs": {
+        "type": "object",
+        "properties": {
+          "PageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "PageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Prioridad": {
+            "type": "string",
+            "nullable": true
+          },
+          "Color": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "boolean",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -3379,6 +4087,61 @@
         },
         "additionalProperties": false
       },
+      "PrioridadListDTOs": {
+        "type": "object",
+        "properties": {
+          "IdPrioridad": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "Color": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrioridadListDTOsListPagination": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrioridadListDTOs"
+            },
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "ReenviarEmailDTOs": {
         "type": "object",
         "properties": {
@@ -3389,6 +4152,51 @@
           "IdAsignacionEnviada": {
             "type": "integer",
             "format": "int32"
+          },
+          "Email": {
+            "type": "string",
+            "nullable": true
+          },
+          "IdTipoEnvio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "IdResponsable": {
+            "type": "string",
+            "nullable": true
+          },
+          "IdAgente": {
+            "type": "string",
+            "nullable": true
+          },
+          "Sucursal": {
+            "type": "string",
+            "nullable": true
+          },
+          "Puesto": {
+            "type": "string",
+            "nullable": true
+          },
+          "IdSeguimiento": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegistrarEditarCategoraiDTOs": {
+        "type": "object",
+        "properties": {
+          "IdCategoria": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Codigo": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -3431,6 +4239,27 @@
           "IdUsuario": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegistrareEditarPrioridadDTOs": {
+        "type": "object",
+        "properties": {
+          "IdPrioridad": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Prioridad": {
+            "type": "string",
+            "nullable": true
+          },
+          "Color": {
+            "type": "string",
+            "nullable": true
+          },
+          "Activo": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -3761,6 +4590,23 @@
           "Usuario": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StringResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "showMessage": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

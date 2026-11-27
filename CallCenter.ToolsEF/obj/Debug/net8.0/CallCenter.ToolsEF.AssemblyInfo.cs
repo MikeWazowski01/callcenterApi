@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CallCenter.ToolsEF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c1a5643cf171d80570c7e2521ef6f0030bf872f0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b7f379ef2750bf77be3d709b881db5dc5369a1a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CallCenter.ToolsEF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CallCenter.ToolsEF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

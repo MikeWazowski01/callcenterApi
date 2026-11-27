@@ -50,4 +50,29 @@ namespace CallCenter.BLL.DTOs
         public bool? Estatus { get; set; }
         
     }
+
+    public class PaginacionPrioridadesDTOs
+    {
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
+        public string Prioridad { get; set; }
+        public string Color { get; set; }
+        public bool? Activo { get; set; }
+    }
+    public class PaginacionCategoriasDTOs
+    {
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
+        public string Categoria { get; set; }
+        public bool? Activo { get; set; }
+    }
+
+    public class PaginacionCondfiguracionDTOs
+    {
+        public int PageNumber { get; set; }
+        public int PageSize { get; set; }
+        public string Valor { get; set; }
+        public bool? Activo { get; set; }
+    }
+
 }

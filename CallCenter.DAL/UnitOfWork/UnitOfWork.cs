@@ -342,6 +342,33 @@ namespace CallCenter.ToolsEF.UnitOfWork
             }
         }
 
+        public IGenericRepository<ConfiguracionesGenerales> _ConfiguracionesGenerales;
+        public IGenericRepository<ConfiguracionesGenerales> ConfiguracionesGenerales
+        {
+            get
+            {
+                return _ConfiguracionesGenerales == null ? _ConfiguracionesGenerales = new GenericRepository<ConfiguracionesGenerales>(_context) : _ConfiguracionesGenerales;
+            }
+        }
+
+        public IGenericRepository<IncidenciaAlerta> _IncidenciaAlerta;
+        public IGenericRepository<IncidenciaAlerta> IncidenciaAlerta
+        {
+            get
+            {
+                return _IncidenciaAlerta == null ? _IncidenciaAlerta = new GenericRepository<IncidenciaAlerta>(_context) : _IncidenciaAlerta;
+            }
+        }
+
+        public IGenericRepository<IncidenciaResumenOperativo> _IncidenciaResumenOperativo;
+        public IGenericRepository<IncidenciaResumenOperativo> IncidenciaResumenOperativo
+        {
+            get
+            {
+                return _IncidenciaResumenOperativo == null ? _IncidenciaResumenOperativo = new GenericRepository<IncidenciaResumenOperativo>(_context) : _IncidenciaResumenOperativo;
+            }
+        }
+
         public IProceduresRepository procedures { get; }
 
 

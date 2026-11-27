@@ -55,18 +55,33 @@ namespace CallCenter.Api.Controllers
         }
 
         [HttpPost("get-grafica" + _table)]
-        public async Task<ActionResult<Response<List<GraficaIncidenciaDTOs>>>> GetGraficaIncidencia()
+        public async Task<ActionResult<Response<List<GraficaIncidenciaDTOs>>>> GetGraficaIncidencia([FromBody] FiltrosDashboardDTOs valuesDTOs)
         {
             var userId = User.FindFirst("IdUsuario")?.Value;
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized("No se pudo obtener el IdUsuario del token");
 
-            var result = await _incidenciaService.GetGraficaIncidencia(int.Parse(userId));
+            var result = await _incidenciaService.GetGraficaIncidencia(valuesDTOs,int.Parse(userId));
 
             return Ok(result);
 
 
         }
+
+        [HttpPost("get" + _table + "-resumen-operativo")]
+        public async Task<ActionResult<Response<CreateIncidenciaDTOs>>> GetResumenOperativo([FromBody] FiltrosDashboardDTOs valuesDTOs)
+        {
+            var userId = User.FindFirst("IdUsuario")?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized("No se pudo obtener el IdUsuario del token");
+
+            var result = await _incidenciaService.GetResumenOperativo(valuesDTOs,int.Parse(userId));
+
+            return Ok(result);
+
+
+        }
+
 
         [HttpPost("get" + _table + "-reenviarEmail")]
         public async Task<ActionResult<Response<bool>>> ReenviarEmail([FromBody] ReenviarEmailDTOs valuesDTOs)

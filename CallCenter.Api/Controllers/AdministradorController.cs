@@ -23,7 +23,7 @@ namespace CallCenter.Api.Controllers
         }
 
         [HttpPost("register" + _table)]
-        public ActionResult<Response<long>> RegistrarUsuarios(RegistrarUsuarioAdministradorDTOs valuesDTO)
+        public async Task<ActionResult<Response<long>>> RegistrarUsuarios(RegistrarUsuarioAdministradorDTOs valuesDTO)
         {
             var userId = User.FindFirst("IdUsuario")?.Value;
             if (string.IsNullOrEmpty(userId))
@@ -31,7 +31,7 @@ namespace CallCenter.Api.Controllers
 
             return new Response<long>
             {
-                data = _adminService.RegistrarUsuario(valuesDTO, int.Parse(userId)),
+                data = await _adminService.RegistrarUsuario(valuesDTO, int.Parse(userId)),
                 message = "Usuario Creado Exitosamente",
                 showMessage = true
             };
@@ -51,6 +51,22 @@ namespace CallCenter.Api.Controllers
                 showMessage = true
             };
         }
+
+        /*
+        [HttpGet("get-dias")]
+        public ActionResult<Response<Configuracion>> EditarUsuarios(RegistrarUsuarioAdministradorDTOs valuesDTO)
+        {
+            var userId = User.FindFirst("IdUsuario")?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized("No se pudo obtener el IdUsuario del token");
+
+            return new Response<long>
+            {
+                data = _adminService.EditarUsuario(valuesDTO, int.Parse(userId)),
+                message = "Usuario Creado Exitosamente",
+                showMessage = true
+            };
+        }*/
 
         [HttpPost("updatepassword" + _table)]
         public ActionResult<Response<long>> UpdatePasswordUsuario(UpdatePasswordValidateDTOs valuesDTO)

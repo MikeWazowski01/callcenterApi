@@ -21,3 +21,16 @@ C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.CO
 C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\refint\CallCenter.Common.dll
 C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.pdb
 C:\Users\lenov\OneDrive\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\ref\CallCenter.Common.dll
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\bin\Debug\net8.0\CallCenter.Common.deps.json
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\bin\Debug\net8.0\CallCenter.Common.dll
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\bin\Debug\net8.0\CallCenter.Common.pdb
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.AssemblyInfoInputs.cache
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.AssemblyInfo.cs
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.csproj.CoreCompileInputs.cache
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.sourcelink.json
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.dll
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\refint\CallCenter.Common.dll
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCenter.Common.pdb
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\ref\CallCenter.Common.dll
+C:\Users\lenov\Documents\PROYECTOS\CONSERVA\callcenterApi\CallCenter.COMMON\obj\Debug\net8.0\CallCent.B8924F44.Up2Date

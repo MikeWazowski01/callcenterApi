@@ -5,6 +5,9 @@ using CallCenter.Common.Exceptions;
 using CallCenter.Common.Methods;
 using CallCenter.DAL.Entities;
 using CallCenter.ToolsEF.UnitOfWork;
+using MailKit.Security;
+using MimeKit;
+using MimeKit.Text;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -21,41 +24,43 @@ namespace CallCenter.BLL.Services
 
         public AdministradorService(IUnitOfWork uw) { _uw = uw; }
 
-        public long RegistrarUsuario(RegistrarUsuarioAdministradorDTOs valuesDTO, int IdUsuario)
+        public async Task<long> RegistrarUsuario(RegistrarUsuarioAdministradorDTOs valuesDTO, int IdUsuario)
         {
-            var usuario_existe = _uw.Usuario.GetData(d => d.Login == valuesDTO.Usuario);
+            
+             var usuario_existe = _uw.Usuario.GetData(d => d.Login == valuesDTO.Usuario);
 
-            if (usuario_existe is not null)
-            {
-                 throw new ExceptionError($"Ya Existe un registro con este usuario", null, HttpStatusCode.Conflict);
-            }
+             if (usuario_existe is not null)
+             {
+                  throw new ExceptionError($"Ya Existe un registro con este usuario", null, HttpStatusCode.Conflict);
+             }
 
-            byte[] pSalt, pHash;
-            GeneratePassword.CreatePasswordHash(valuesDTO.Password, out pSalt, out pHash);
+             byte[] pSalt, pHash;
+             GeneratePassword.CreatePasswordHash(valuesDTO.Password, out pSalt, out pHash);
 
-            var insert = new Usuario
-            {
-                Login = valuesDTO.Usuario,
-                Password = pHash,
-                recoveryCode = pSalt,
-                NombreUsuario = valuesDTO.NombreUsuario.ToUpper(),
-                Email = valuesDTO.Email,
-                Activo = true,
-                Avatar = [],
-                PaswordValidado =false,
-                UsuarioRegistro = IdUsuario,
-                FechaRegistro = DateTime.Now,
-                UsuarioEdicion = IdUsuario,
-                FechaEdicion = DateTime.Now
-            };
-            _uw.Usuario.Add(insert);
-            _uw.Save();
-            if (insert.IdUsuario == 0) throw new Exception(message: "tuvimos un problema al crear el usuario. Inténtalo de nuevo.");
-            else
-            {
-                RegistrarRol(insert.IdUsuario, valuesDTO.IdRol, IdUsuario);
-            } 
-            return insert.IdUsuario;
+             var insert = new Usuario
+             {
+                 Login = valuesDTO.Usuario,
+                 Password = pHash,
+                 recoveryCode = pSalt,
+                 NombreUsuario = valuesDTO.NombreUsuario.ToUpper(),
+                 Email = valuesDTO.Email,
+                 Activo = true,
+                 Avatar = [],
+                 PaswordValidado =false,
+                 UsuarioRegistro = IdUsuario,
+                 FechaRegistro = DateTime.Now,
+                 UsuarioEdicion = IdUsuario,
+                 FechaEdicion = DateTime.Now
+             };
+             _uw.Usuario.Add(insert);
+             _uw.Save();
+             if (insert.IdUsuario == 0) throw new Exception(message: "tuvimos un problema al crear el usuario. Inténtalo de nuevo.");
+             else
+             {
+                 RegistrarRol(insert.IdUsuario, valuesDTO.IdRol, IdUsuario);
+             } 
+             return insert.IdUsuario;
+          
         }
 
         public void RegistrarRol(int IdUsuario, int IdRol, int by)
@@ -99,6 +104,13 @@ namespace CallCenter.BLL.Services
                 throw new ExceptionError($"El usuario no esta registrado", null, HttpStatusCode.Conflict);
             }
 
+            var usuario = _uw.Usuario.GetData(d => d.Login == valuesDTO.Usuario &&  d.IdUsuario != valuesDTO.IdUsuario);
+
+            if (usuario is not null)
+            {
+                throw new ExceptionError($"Ya Existe un registro con este usuario", null, HttpStatusCode.Conflict);
+            }
+
             byte[] pSalt, pHash;
             GeneratePassword.CreatePasswordHash(valuesDTO.Password, out pSalt, out pHash);
 
@@ -114,7 +126,7 @@ namespace CallCenter.BLL.Services
             usuario_existe.NombreUsuario = valuesDTO.NombreUsuario.ToUpper();
             usuario_existe.Email = valuesDTO.Email;
             usuario_existe.Activo = valuesDTO.Activo;            
-            usuario_existe.UsuarioEdicion = 1;
+            usuario_existe.UsuarioEdicion = IdUsuario;
             usuario_existe.FechaEdicion = DateTime.Now;
 
             _uw.Usuario.Update(usuario_existe);
@@ -196,5 +208,7 @@ namespace CallCenter.BLL.Services
 
             
         }
+
+ 
     }
 }

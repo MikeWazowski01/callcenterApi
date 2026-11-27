@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "9Ie15FmH6J4=",
+  "dgSpecHash": "22wR0aSwcvQ=",
   "success": true,
-  "projectFilePath": "C:\\Users\\lenov\\OneDrive\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.ToolsEF\\CallCenter.ToolsEF.csproj",
+  "projectFilePath": "C:\\Users\\lenov\\Documents\\PROYECTOS\\CONSERVA\\callcenterApi\\CallCenter.ToolsEF\\CallCenter.ToolsEF.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.28\\microsoft.windowsdesktop.app.ref.8.0.28.nupkg.sha512",
-    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.28\\microsoft.netcore.app.ref.8.0.28.nupkg.sha512",
-    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.28\\microsoft.aspnetcore.app.ref.8.0.28.nupkg.sha512"
+    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\lenov\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }

@@ -1,10 +1,13 @@
 using CallCenter.Api.Configuration;
+using CallCenter.BLL.Services;
 using CallCenter.Common.Exceptions;
 using CallCenter.DAL.Configuration.Jwt;
 using CallCenter.DAL.Context;
 using Encryptacion.Interface;
 using Encryptacion.Service;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -26,6 +29,7 @@ using (var serviceDesencryption = builder.Services.BuildServiceProvider())
     var keySecret = builder.Configuration.GetSection("ConfigSecret").Get<JwtSettings>();
 
     //builder.Services.AddSingleton<IDesencryptacionService>(sp => new DesencryptacionService(jwtSettings.Key,keySecret.Key));
+    
     string jwtSettings_key = decryptionService.DesencryptarValor(jwtSettings.Key, keySecret.Key);
     string jwtSettings_Issuer = decryptionService.DesencryptarValor(jwtSettings.Issuer, keySecret.Key);
     string jwtSettings_Audience = decryptionService.DesencryptarValor(jwtSettings.Audience, keySecret.Key);
@@ -64,11 +68,21 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.PropertyNamingPolicy = null;
 });
-
+/*
+builder.Services.AddHangfire(config => config
+    .UseSqlServerStorage(conexionLimpia));
+builder.Services.AddHangfireServer();
+builder.Services.AddScoped<AlertaService>();
+*/
 builder.Services.AddAuthorization();
 builder.Services.MyDependencies(builder.Configuration);
 
 builder.Services.AddControllers();
+/*
+builder.Services.Configure<HttpsRedirectionOptions>(options =>
+{
+    options.HttpsPort = 443; // Cambia 443 por tu puerto HTTPS real si es diferente
+});*/
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
@@ -80,7 +94,7 @@ builder.Services.AddCors(options =>
     {
         builder
             .WithOrigins(
-            "http://localhost:4200","http://core-dev.grupoconserva.mx")//8080
+            "http://localhost:4200","http://core-dev.grupoconserva.mx", "https://app.conservaconect.conserva.com.mx")//8080
             .AllowCredentials()
             .AllowAnyHeader()
            // .SetIsOriginAllowed(_ => true)
@@ -133,7 +147,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseCors();
 
@@ -141,5 +155,11 @@ app.UseAuthentication();//jwt
 app.UseAuthorization();
 
 app.MapControllers();
+/*
+app.UseHangfireDashboard("/hangfire");
+RecurringJob.AddOrUpdate<AlertaService>(
+    "revisar-slas",
+    s => s.RevisarTicketsProximosAVencer(),
+    "0 5 * * *");*/
 
 app.Run();

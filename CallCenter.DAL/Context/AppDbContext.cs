@@ -45,9 +45,12 @@ namespace CallCenter.DAL.Context
         public DbSet<HomologacionCategoria> HomologacionCategoria { get; set; }
         public DbSet<TipoMotivoAtraso> TipoMotivoAtraso { get; set; }
         public DbSet<SucursalZona> SucursalZona { get; set; }
+        public DbSet<IncidenciaResumenOperativo> IncidenciaResumenOperativo { get; set; }
 
+        public DbSet<IncidenciaAlerta> IncidenciaAlerta { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<IncidenciaResumenOperativo>().HasNoKey();
             modelBuilder.Entity<MenusUsuario>().HasNoKey();
             modelBuilder.Entity<GraficaIncidencia>().HasNoKey();
             modelBuilder.Entity<Catalogos>().HasNoKey();

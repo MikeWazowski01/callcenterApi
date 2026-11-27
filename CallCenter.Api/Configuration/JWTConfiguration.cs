@@ -41,7 +41,7 @@ namespace CallCenter.Api.Configuration
                 audience: config_audience,
                 claims,
                 //expires: isAPP ? DateTime.MaxValue :  (detalleUsuario.singleMenu ? DateTime.UtcNow.AddHours(2) : DateTime.UtcNow.AddMinutes(detalleUsuario.isSecond ? 120 : 15)),
-                expires: DateTime.UtcNow.AddMinutes(30),
+                expires: DateTime.UtcNow.AddMinutes(120),
                 signingCredentials: signIn);
             return new JwtSecurityTokenHandler().WriteToken(token);
         }

@@ -33,6 +33,9 @@ namespace CallCenter.Api.Configuration
             services.AddTransient<IClientesService, ClientesService>();
             services.AddTransient<IRolesService, RolesService>();
             services.AddTransient<IReportesService, ReportesService>();
+            services.AddTransient<IConfiguracionService, ConfiguracionService>();
+            services.AddTransient<IAlertasService, AlertaService>();
+            services.AddTransient<IEmailService, EmailService>();
 
             static IAsyncPolicy<HttpResponseMessage> GetRetryPolicy()
             {

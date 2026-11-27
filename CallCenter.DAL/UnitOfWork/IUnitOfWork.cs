@@ -46,6 +46,10 @@ namespace CallCenter.ToolsEF.UnitOfWork
         public IGenericRepository<HomologacionCategoria> HomologacionCategoria { get; }
         public IGenericRepository<TipoMotivoAtraso> TipoMotivoAtraso { get; }
         public IGenericRepository<SucursalZona> SucursalZona { get; }
+        public IGenericRepository<ConfiguracionesGenerales> ConfiguracionesGenerales { get; }
+
+        public IGenericRepository<IncidenciaAlerta> IncidenciaAlerta { get; }
+        public IGenericRepository<IncidenciaResumenOperativo> IncidenciaResumenOperativo { get; }
         public IProceduresRepository procedures { get; }
         public int Save();
         Task ReiniciarConexionAsync();
